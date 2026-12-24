@@ -1,0 +1,50 @@
+//! Exact tests on points in the plane whose coordinates are any `i64` values. Each answer is the sign of a whole number
+//! that `specs/Lib.antt` writes out over the unbounded integers, so nothing is rounded.
+
+#![targets("x86_64-linux")]
+#![total]
+
+mod digits;
+
+use digits::{difference, product, sign_of, Digits};
+
+/// A point with whole coordinates. Any values will do.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub struct Point {
+    pub x: i64,
+    pub y: i64,
+}
+
+/// The sign of a number that may be too large for any integer type.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Sign {
+    Negative,
+    Zero,
+    Positive,
+}
+
+/// `Positive` if `c` is to the left of the line from `a` to `b`, so that the three go around counterclockwise, `Negative` if
+/// it is to the right, and `Zero` if they are on one line. Here y grows upwards.
+pub fn orientation(a: Point, b: Point, c: Point) -> Sign
+    ensures { result ≡ specs.sign (specs.cross a b c) }
+{
+    let area = cross(a, b, c);
+    sign_of(0, 0, area.high as i128, area.middle as i128, area.low as i128)
+}
+
+fn cross(a: Point, b: Point, c: Point) -> Digits
+    ensures value { specs.number result ≡ specs.cross a b c }
+    ensures small { specs.SmallDigits (2 ^ 44) result }
+{
+    difference(
+        product(distance(a.x, b.x), distance(a.y, c.y)),
+        product(distance(a.y, b.y), distance(a.x, c.x)),
+    )
+}
+
+fn distance(from: i64, to: i64) -> i128
+    ensures value { result ≡ to -ℤ from }
+    ensures small { specs.Small (2 ^ 64 - 1) result }
+{
+    to as i128 - from as i128
+}
