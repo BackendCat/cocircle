@@ -8,7 +8,7 @@ from std.Path use ◌≡◌
 pub mod Allows
 -- What the private functions say of each other.
 pub mod Digits
-pub from Digits use Small, SmallDigits, five, number
+pub from Digits use Small, SmallDigits, SmallPlaces, five, number, whole
 -- Theorems about the definitions below. AnTT checks them, so a reader can skip their proofs.
 pub mod Lemmas
 

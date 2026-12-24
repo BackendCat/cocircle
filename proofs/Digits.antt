@@ -6,11 +6,13 @@ from Prim.Native.Nat use ◌^◌
 from Rattle.cocircle.crate.needs use
     digits-difference-returns-goal, digits-sign_of-returns-in-Err-2-goal,
     digits-sign_of-returns-in-Err-3-goal, digits-sign_of-returns-in-Err-4-goal,
-    digits-sign_of-returns-in-Err-goal
+    digits-sign_of-returns-in-Err-goal, digits-sum-returns-goal, digits-sum_of_three-returns-goal,
+    digits-times-returns-goal
 from Rattle.cocircle.crate.proofs.Places use
-    decided-1, decided-2, decided-3, decided-4, minus, three
-from RattleIntegers.Integer use pos, ◌-ℤ◌
-from std.Path use sym, ◌∙◌
+    decided-1, decided-2, decided-3, decided-4, minus, plus, plus-five, products, three
+from Rattle.cocircle.specs use whole
+from RattleIntegers.Integer use pos, ◌+ℤ◌, ◌-ℤ◌
+from std.Path use ap, sym, ◌∙◌
 
 pub digits-difference-returns {𝓁} : digits-difference-returns-goal {𝓁}
 digits-difference-returns known =
@@ -20,21 +22,49 @@ digits-difference-returns known =
       ∙ minus (pos (2 ^ 43)) m.high m.middle m.low n.high n.middle n.low
       ∙ sym (rw (three m.high m.middle m.low, three n.high n.middle n.low))
 
+pub digits-sum-returns {𝓁} : digits-sum-returns-goal {𝓁}
+digits-sum-returns known =
+    let m = known.args.m in
+    let n = known.args.n in
+    three (m.high +ℤ n.high) (m.middle +ℤ n.middle) (m.low +ℤ n.low)
+      ∙ plus (pos (2 ^ 43)) m.high m.middle m.low n.high n.middle n.low
+      ∙ sym (rw (three m.high m.middle m.low, three n.high n.middle n.low))
+
+pub digits-times-returns {𝓁} : digits-times-returns-goal {𝓁}
+digits-times-returns known =
+    let m = known.args.m in
+    let n = known.args.n in
+    rw (known.wide.ensures.value, known.wide-2.ensures.value, known.wide-3.ensures.value,
+        known.wide-4.ensures.value, known.wide-5.ensures.value, known.wide-6.ensures.value,
+        known.wide-7.ensures.value, known.wide-8.ensures.value, known.wide-9.ensures.value,
+        three m.high m.middle m.low, three n.high n.middle n.low)
+      (products (pos (2 ^ 43)) m.high m.middle m.low n.high n.middle n.low)
+
+pub digits-sum_of_three-returns {𝓁} : digits-sum_of_three-returns-goal {𝓁}
+digits-sum_of_three-returns known =
+    let l = known.args.l in
+    let m = known.args.m in
+    let n = known.args.n in
+    plus-five (pos (2 ^ 43)) (l.c4 +ℤ m.c4) (l.c3 +ℤ m.c3) (l.c2 +ℤ m.c2) (l.c1 +ℤ m.c1)
+        (l.c0 +ℤ m.c0) n.c4 n.c3 n.c2 n.c1 n.c0
+      ∙ ap (λ it. it +ℤ whole n)
+          (plus-five (pos (2 ^ 43)) l.c4 l.c3 l.c2 l.c1 l.c0 m.c4 m.c3 m.c2 m.c1 m.c0)
+
 pub digits-sign_of-returns-in-Err {𝓁} : digits-sign_of-returns-in-Err-goal {𝓁}
 digits-sign_of-returns-in-Err known =
-    let (small3, small2, small1, small0) = known.requires in
+    let (_, small3, small2, small1, small0) = known.requires in
     decided-4 _ _ _ _ _ _ small3 small2 small1 small0 (known.settle.ensures.decided _ known.in-Err.is)
 
 pub digits-sign_of-returns-in-Err-2 {𝓁} : digits-sign_of-returns-in-Err-2-goal {𝓁}
 digits-sign_of-returns-in-Err-2 known =
-    let (small3, small2, small1, small0) = known.requires in
+    let (_, small3, small2, small1, small0) = known.requires in
     rw (← (known.settle.ensures.open _ known.in-Ok.is).0)
       (decided-3 _ _ _ _ _ small2 small1 small0
         (known.settle-2.ensures.decided _ known.in-Err-settle.is))
 
 pub digits-sign_of-returns-in-Err-3 {𝓁} : digits-sign_of-returns-in-Err-3-goal {𝓁}
 digits-sign_of-returns-in-Err-3 known =
-    let (small3, small2, small1, small0) = known.requires in
+    let (_, small3, small2, small1, small0) = known.requires in
     rw (← (known.settle.ensures.open _ known.in-Ok.is).0,
         ← (known.settle-2.ensures.open _ known.in-Ok-settle.is).0)
       (decided-2 _ _ _ _ small1 small0
@@ -42,7 +72,7 @@ digits-sign_of-returns-in-Err-3 known =
 
 pub digits-sign_of-returns-in-Err-4 {𝓁} : digits-sign_of-returns-in-Err-4-goal {𝓁}
 digits-sign_of-returns-in-Err-4 known =
-    let (small3, small2, small1, small0) = known.requires in
+    let (_, small3, small2, small1, small0) = known.requires in
     rw (← (known.settle.ensures.open _ known.in-Ok.is).0,
         ← (known.settle-2.ensures.open _ known.in-Ok-settle.is).0,
         ← (known.settle-3.ensures.open _ known.in-Ok-settle-2.is).0)

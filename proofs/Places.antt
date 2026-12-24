@@ -20,6 +20,24 @@ pub minus : (b h m l i n k : ℤ)
       ≡ ((h *ℤ b +ℤ m) *ℤ b +ℤ l) -ℤ ((i *ℤ b +ℤ n) *ℤ b +ℤ k)
 minus b h m l i n k = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
 
+pub plus : (b h m l i n k : ℤ)
+    → ((h +ℤ i) *ℤ b +ℤ (m +ℤ n)) *ℤ b +ℤ (l +ℤ k)
+      ≡ ((h *ℤ b +ℤ m) *ℤ b +ℤ l) +ℤ ((i *ℤ b +ℤ n) *ℤ b +ℤ k)
+plus b h m l i n k = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
+
+pub products : (b h m l i n k : ℤ)
+    → ((((h *ℤ i) *ℤ b +ℤ (h *ℤ n +ℤ m *ℤ i)) *ℤ b +ℤ (h *ℤ k +ℤ m *ℤ n +ℤ l *ℤ i)) *ℤ b
+          +ℤ (m *ℤ k +ℤ l *ℤ n)) *ℤ b +ℤ l *ℤ k
+      ≡ ((h *ℤ b +ℤ m) *ℤ b +ℤ l) *ℤ ((i *ℤ b +ℤ n) *ℤ b +ℤ k)
+products b h m l i n k = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
+
+pub plus-five : (b a4 a3 a2 a1 a0 c4 c3 c2 c1 c0 : ℤ)
+    → ((((a4 +ℤ c4) *ℤ b +ℤ (a3 +ℤ c3)) *ℤ b +ℤ (a2 +ℤ c2)) *ℤ b +ℤ (a1 +ℤ c1)) *ℤ b +ℤ (a0 +ℤ c0)
+      ≡ ((((a4 *ℤ b +ℤ a3) *ℤ b +ℤ a2) *ℤ b +ℤ a1) *ℤ b +ℤ a0)
+        +ℤ ((((c4 *ℤ b +ℤ c3) *ℤ b +ℤ c2) *ℤ b +ℤ c1) *ℤ b +ℤ c0)
+plus-five b a4 a3 a2 a1 a0 c4 c3 c2 c1 c0 =
+    int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
+
 -- ---- The leading digit apart from the rest
 
 apart-4 : (b top c3 c2 c1 c0 : ℤ)

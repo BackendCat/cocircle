@@ -11,6 +11,16 @@ pub struct Digits {
     pub low: i64,
 }
 
+/// The number `c4 * 2^172 + c3 * 2^129 + c2 * 2^86 + c1 * 2^43 + c0`.
+#[derive(Clone, Copy)]
+pub struct Places {
+    pub c4: i128,
+    pub c3: i128,
+    pub c2: i128,
+    pub c1: i128,
+    pub c0: i128,
+}
+
 pub fn product(p: i128, q: i128) -> Digits
     requires { specs.Small (2 ^ 64 - 1) p × specs.Small (2 ^ 64 - 1) q }
     ensures value { specs.number result ≡ p *ℤ q }
@@ -40,26 +50,73 @@ pub fn difference(m: Digits, n: Digits) -> Digits
     }
 }
 
-/// The sign of the number with these digits, `c4` the leading one.
-pub fn sign_of(c4: i128, c3: i128, c2: i128, c1: i128, c0: i128) -> Sign
-    requires {
-        specs.Small (2 ^ 92) c3 × specs.Small (2 ^ 92) c2 × specs.Small (2 ^ 92) c1 × specs.Small (2 ^ 92) c0
-    }
-    ensures { result ≡ specs.sign (specs.five c4 c3 c2 c1 c0) }
+pub fn sum(m: Digits, n: Digits) -> Digits
+    requires { specs.SmallDigits (2 ^ 43) m × specs.SmallDigits (2 ^ 43) n }
+    ensures value { specs.number result ≡ specs.number m +ℤ specs.number n }
+    ensures small { specs.SmallDigits (2 ^ 44) result }
 {
-    let top = match settle(c4, c3) {
+    Digits {
+        high: m.high + n.high,
+        middle: m.middle + n.middle,
+        low: m.low + n.low,
+    }
+}
+
+pub fn times(m: Digits, n: Digits) -> Places
+    requires { specs.SmallDigits (2 ^ 44) m × specs.SmallDigits (2 ^ 44) n }
+    ensures value { specs.whole result ≡ specs.number m *ℤ specs.number n }
+    ensures small { specs.SmallPlaces (3 * 2 ^ 88) result }
+{
+    Places {
+        c4: wide(m.high, n.high),
+        c3: wide(m.high, n.middle) + wide(m.middle, n.high),
+        c2: wide(m.high, n.low) + wide(m.middle, n.middle) + wide(m.low, n.high),
+        c1: wide(m.middle, n.low) + wide(m.low, n.middle),
+        c0: wide(m.low, n.low),
+    }
+}
+
+fn wide(p: i64, q: i64) -> i128
+    requires { specs.Small (2 ^ 44) p × specs.Small (2 ^ 44) q }
+    ensures value { result ≡ p *ℤ q }
+    ensures small { specs.Small (2 ^ 88) result }
+{
+    p as i128 * q as i128
+}
+
+pub fn sum_of_three(l: Places, m: Places, n: Places) -> Places
+    requires {
+        specs.SmallPlaces (3 * 2 ^ 88) l × specs.SmallPlaces (3 * 2 ^ 88) m × specs.SmallPlaces (3 * 2 ^ 88) n
+    }
+    ensures value { specs.whole result ≡ specs.whole l +ℤ specs.whole m +ℤ specs.whole n }
+    ensures small { specs.SmallPlaces (2 ^ 92) result }
+{
+    Places {
+        c4: l.c4 + m.c4 + n.c4,
+        c3: l.c3 + m.c3 + n.c3,
+        c2: l.c2 + m.c2 + n.c2,
+        c1: l.c1 + m.c1 + n.c1,
+        c0: l.c0 + m.c0 + n.c0,
+    }
+}
+
+pub fn sign_of(n: Places) -> Sign
+    requires { specs.SmallPlaces (2 ^ 92) n }
+    ensures { result ≡ specs.sign (specs.whole n) }
+{
+    let top = match settle(n.c4, n.c3) {
         Ok(top) => top,
         Err(sign) => return sign,
     };
-    let top = match settle(top, c2) {
+    let top = match settle(top, n.c2) {
         Ok(top) => top,
         Err(sign) => return sign,
     };
-    let top = match settle(top, c1) {
+    let top = match settle(top, n.c1) {
         Ok(top) => top,
         Err(sign) => return sign,
     };
-    let top = match settle(top, c0) {
+    let top = match settle(top, n.c0) {
         Ok(top) => top,
         Err(sign) => return sign,
     };
