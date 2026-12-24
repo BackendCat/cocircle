@@ -1,12 +1,12 @@
 -- What users of the predicates can rely on.
 
+from Prim.Native.Nat use suc, zero
+from Rattle.cocircle.specs use circle, cross, sign, square_distance
 from Rattle.cocircle.specs.Lemmas.Ring use casts, int-injective
-from Rattle.cocircle.specs use circle, cross, square_distance
-from Rattle.cocircle.types use Point
-
+from Rattle.cocircle.types use Negative, Point, Positive, Sign, Zero
 from RattleFloats.Solve.Rat use alike, atom, ring
-from RattleIntegers.Integer use neg_ℤ, pos, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌-ℤ◌
-from std.Path use ◌∙◌, ◌≡◌
+from RattleIntegers.Integer use neg_ℤ, negsuc, pos, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌-ℤ◌
+from std.Path use refl, ◌∙◌, ◌≡◌
 
 -- ---- Orientation
 
@@ -59,7 +59,9 @@ far m u p = (m *ℤ p.x -ℤ u.x) *ℤ (m *ℤ p.x -ℤ u.x) +ℤ (m *ℤ p.y -�
 
 by-any-centre : (m : ℤ) (u a b c d : Point)
     → m *ℤ m *ℤ circle a b c d
-      ≡ far m u a *ℤ cross d b c +ℤ far m u b *ℤ cross d c a +ℤ far m u c *ℤ cross d a b
+      ≡ far m u a *ℤ cross d b c
+        +ℤ far m u b *ℤ cross d c a
+        +ℤ far m u c *ℤ cross d a b
         -ℤ far m u d *ℤ cross a b c
 by-any-centre m u a b c d = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
 
@@ -81,10 +83,14 @@ circle-is-power m r u a b c d on_a on_b on_c =
 -- Such a circle exists, with m twice the triangle's area, which is not 0 unless the three are on a line.
 abbrev pub centre : (a b c : Point) → Point
 centre a b c = record {
-  x = pos 2 *ℤ cross a b c *ℤ a.x +ℤ square_distance a b *ℤ (c.y -ℤ a.y)
-    -ℤ square_distance a c *ℤ (b.y -ℤ a.y);
-  y = pos 2 *ℤ cross a b c *ℤ a.y +ℤ square_distance a c *ℤ (b.x -ℤ a.x)
-    -ℤ square_distance a b *ℤ (c.x -ℤ a.x);
+  x =
+      pos 2 *ℤ cross a b c *ℤ a.x
+      +ℤ square_distance a b *ℤ (c.y -ℤ a.y)
+      -ℤ square_distance a c *ℤ (b.y -ℤ a.y);
+  y =
+      pos 2 *ℤ cross a b c *ℤ a.y
+      +ℤ square_distance a c *ℤ (b.x -ℤ a.x)
+      -ℤ square_distance a b *ℤ (c.x -ℤ a.x);
 }
 
 pub centre-b : (a b c : Point)
@@ -100,18 +106,15 @@ centre-c a b c = int-injective _ _ (simp casts (ring (reify atom) unfold alike i
 -- If c d is crossed from a to b, these fractions of the two segments are the common point.
 pub crossing-x : (a b c d : Point)
     → let m = cross c d a -ℤ cross c d b in
-      m *ℤ a.x +ℤ cross c d a *ℤ (b.x -ℤ a.x)
-        ≡ m *ℤ c.x +ℤ (neg_ℤ (cross a b c)) *ℤ (d.x -ℤ c.x)
+      m *ℤ a.x +ℤ cross c d a *ℤ (b.x -ℤ a.x) ≡ m *ℤ c.x +ℤ (neg_ℤ (cross a b c)) *ℤ (d.x -ℤ c.x)
 crossing-x a b c d = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
 
 pub crossing-y : (a b c d : Point)
     → let m = cross c d a -ℤ cross c d b in
-      m *ℤ a.y +ℤ cross c d a *ℤ (b.y -ℤ a.y)
-        ≡ m *ℤ c.y +ℤ (neg_ℤ (cross a b c)) *ℤ (d.y -ℤ c.y)
+      m *ℤ a.y +ℤ cross c d a *ℤ (b.y -ℤ a.y) ≡ m *ℤ c.y +ℤ (neg_ℤ (cross a b c)) *ℤ (d.y -ℤ c.y)
 crossing-y a b c d = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
 
-pub crossing-same : (a b c d : Point)
-    → cross c d a -ℤ cross c d b ≡ cross a b d -ℤ cross a b c
+pub crossing-same : (a b c d : Point) → cross c d a -ℤ cross c d b ≡ cross a b d -ℤ cross a b c
 crossing-same a b c d = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
 
 -- With a common point the right side is 0, so c and d are not both on one side of the line a b.
@@ -119,4 +122,22 @@ pub meeting-balance : (m s t : ℤ) (a b c d : Point)
     → (m -ℤ t) *ℤ cross a b c +ℤ t *ℤ cross a b d
       ≡ (b.x -ℤ a.x) *ℤ ((m *ℤ c.y +ℤ t *ℤ (d.y -ℤ c.y)) -ℤ (m *ℤ a.y +ℤ s *ℤ (b.y -ℤ a.y)))
         -ℤ (b.y -ℤ a.y) *ℤ ((m *ℤ c.x +ℤ t *ℤ (d.x -ℤ c.x)) -ℤ (m *ℤ a.x +ℤ s *ℤ (b.x -ℤ a.x)))
-meeting-balance m s t a b c d = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
+meeting-balance m s t a b c d =
+    int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
+
+pub circle-moved :
+    (v a b c d : Point) → circle (moved v a) (moved v b) (moved v c) (moved v d) ≡ circle a b c d
+circle-moved v a b c d = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
+
+-- ---- Signs
+
+abbrev pub reversed : Sign → Sign
+reversed Negative = Positive
+reversed Zero = Zero
+reversed Positive = Negative
+
+-- With `cross-swap`, `circle-swap` and `circle-swap-last`: what exchanging two points does to an answer.
+pub sign-reversed : (n : ℤ) → sign (neg_ℤ n) ≡ reversed (sign n)
+sign-reversed (pos zero) = refl
+sign-reversed (pos (suc _)) = refl
+sign-reversed (negsuc _) = refl

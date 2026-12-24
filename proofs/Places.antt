@@ -27,7 +27,9 @@ plus b h m l i n k = int-injective _ _ (simp casts (ring (reify atom) unfold ali
 
 pub products : (b h m l i n k : ℤ)
     → ((((h *ℤ i) *ℤ b +ℤ (h *ℤ n +ℤ m *ℤ i)) *ℤ b +ℤ (h *ℤ k +ℤ m *ℤ n +ℤ l *ℤ i)) *ℤ b
-          +ℤ (m *ℤ k +ℤ l *ℤ n)) *ℤ b +ℤ l *ℤ k
+            +ℤ (m *ℤ k +ℤ l *ℤ n))
+          *ℤ b
+        +ℤ l *ℤ k
       ≡ ((h *ℤ b +ℤ m) *ℤ b +ℤ l) *ℤ ((i *ℤ b +ℤ n) *ℤ b +ℤ k)
 products b h m l i n k = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
 
@@ -50,8 +52,7 @@ apart-3 : (b top c2 c1 c0 : ℤ)
       ≡ top *ℤ (b *ℤ (b *ℤ b)) +ℤ ((c2 *ℤ b +ℤ c1) *ℤ b +ℤ c0)
 apart-3 b top c2 c1 c0 = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
 
-apart-2 : (b top c1 c0 : ℤ)
-    → (top *ℤ b +ℤ c1) *ℤ b +ℤ c0 ≡ top *ℤ (b *ℤ b) +ℤ (c1 *ℤ b +ℤ c0)
+apart-2 : (b top c1 c0 : ℤ) → (top *ℤ b +ℤ c1) *ℤ b +ℤ c0 ≡ top *ℤ (b *ℤ b) +ℤ (c1 *ℤ b +ℤ c0)
 apart-2 b top c1 c0 = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
 
 -- ---- The size of the rest
@@ -95,8 +96,8 @@ pub decided-4 : (top c3 c2 c1 c0 : ℤ) (it : Sign)
     → it ≡ sign (five top c3 c2 c1 c0)
 decided-4 top c3 c2 c1 c0 it s3 s2 s1 s0 decides = sym (
     ap sign (apart-4 base top c3 c2 c1 c0)
-      ∙ outweighs top _ it _ (2 ^ 129) decides omega
-          (longer _ _ c0 (longer _ _ c1 (longer _ c3 c2 s3 s2) s1) s0))
+    ∙ outweighs top _ it _ (2 ^ 129) decides omega
+        (longer _ _ c0 (longer _ _ c1 (longer _ c3 c2 s3 s2) s1) s0))
 
 pub decided-3 : (top c2 c1 c0 : ℤ) (it : Sign)
     → Small (2 ^ 92) c2
@@ -106,7 +107,7 @@ pub decided-3 : (top c2 c1 c0 : ℤ) (it : Sign)
     → it ≡ sign (((top *ℤ base +ℤ c2) *ℤ base +ℤ c1) *ℤ base +ℤ c0)
 decided-3 top c2 c1 c0 it s2 s1 s0 decides = sym (
     ap sign (apart-3 base top c2 c1 c0)
-      ∙ outweighs top _ it _ (2 ^ 86) decides omega (longer _ _ c0 (longer _ c2 c1 s2 s1) s0))
+    ∙ outweighs top _ it _ (2 ^ 86) decides omega (longer _ _ c0 (longer _ c2 c1 s2 s1) s0))
 
 pub decided-2 : (top c1 c0 : ℤ) (it : Sign)
     → Small (2 ^ 92) c1
@@ -115,10 +116,8 @@ pub decided-2 : (top c1 c0 : ℤ) (it : Sign)
     → it ≡ sign ((top *ℤ base +ℤ c1) *ℤ base +ℤ c0)
 decided-2 top c1 c0 it s1 s0 decides = sym (
     ap sign (apart-2 base top c1 c0)
-      ∙ outweighs top _ it _ (2 ^ 43) decides omega (longer _ c1 c0 s1 s0))
+    ∙ outweighs top _ it _ (2 ^ 43) decides omega (longer _ c1 c0 s1 s0))
 
-pub decided-1 : (top c0 : ℤ) (it : Sign)
-    → Small (2 ^ 92) c0
-    → Decides top it
-    → it ≡ sign (top *ℤ base +ℤ c0)
+pub decided-1 :
+    (top c0 : ℤ) (it : Sign) → Small (2 ^ 92) c0 → Decides top it → it ≡ sign (top *ℤ base +ℤ c0)
 decided-1 top c0 it s0 decides = sym (outweighs top c0 it _ 1 decides omega s0)

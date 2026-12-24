@@ -2,7 +2,8 @@
 
 from Prim.Native.Nat use ℕ, ◌^◌
 from Rattle.cocircle.types use digits-Digits as Digits, digits-Places as Places
-from RattleIntegers.Integer use pos, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌-ℤ◌, ◌≤ℤ◌
+from RattleIntegers.Integer use pos, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌-ℤ◌, ◌<ℤ◌, ◌≤ℤ◌
+from std.Logic use ◌⊎◌
 
 abbrev pub Small : (most : ℕ) (n : ℤ) → Type 0
 Small most n = (pos 0 -ℤ pos most ≤ℤ n) × (n ≤ℤ pos most)
@@ -16,11 +17,16 @@ SmallPlaces most n =
 
 abbrev pub five : (c4 c3 c2 c1 c0 : ℤ) → ℤ
 five c4 c3 c2 c1 c0 =
-    let base = pos (2 ^ 43) in
-    (((c4 *ℤ base +ℤ c3) *ℤ base +ℤ c2) *ℤ base +ℤ c1) *ℤ base +ℤ c0
+    let base = pos (2 ^ 43) in (((c4 *ℤ base +ℤ c3) *ℤ base +ℤ c2) *ℤ base +ℤ c1) *ℤ base +ℤ c0
 
 abbrev pub number : Digits → ℤ
 number n = five (pos 0) (pos 0) n.high n.middle n.low
 
 abbrev pub whole : Places → ℤ
 whole n = five n.c4 n.c3 n.c2 n.c1 n.c0
+
+abbrev pub Between : (n a b : ℤ) → Type 0
+Between n a b = (a ≤ℤ n × n ≤ℤ b) ⊎ (b ≤ℤ n × n ≤ℤ a)
+
+abbrev pub Opposite : (i j : ℤ) → Type 0
+Opposite i j = (i <ℤ pos 0 × pos 0 <ℤ j) ⊎ (j <ℤ pos 0 × pos 0 <ℤ i)

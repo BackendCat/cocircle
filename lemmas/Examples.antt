@@ -17,17 +17,25 @@ unfolding at
 on_a_line = refl
 
 -- The circle of radius 1 around the origin, and the origin.
-inside : circle (at (pos 1) (pos 0)) (at (pos 0) (pos 1)) (at (negsuc 0) (pos 0)) (at (pos 0) (pos 0)) ≡ pos 2
+inside :
+    circle (at (pos 1) (pos 0)) (at (pos 0) (pos 1)) (at (negsuc 0) (pos 0)) (at (pos 0) (pos 0))
+    ≡ pos 2
 unfolding at
 inside = refl
 
 on_the_circle :
-    circle (at (pos 1) (pos 0)) (at (pos 0) (pos 1)) (at (negsuc 0) (pos 0)) (at (pos 0) (negsuc 0)) ≡ pos 0
+    circle (at (pos 1) (pos 0)) (at (pos 0) (pos 1)) (at (negsuc 0) (pos 0)) (at (pos 0) (negsuc 0))
+    ≡ pos 0
 unfolding at
 on_the_circle = refl
 
 outside :
-    sign (circle (at (pos 1) (pos 0)) (at (pos 0) (pos 1)) (at (negsuc 0) (pos 0)) (at (pos 0) (negsuc 1)))
+    sign (
+      circle
+        (at (pos 1) (pos 0))
+        (at (pos 0) (pos 1))
+        (at (negsuc 0) (pos 0))
+        (at (pos 0) (negsuc 1)))
     ≡ Negative
 unfolding at
 outside = refl

@@ -3,3 +3,8 @@ mod proofs ⦃this_target : ThisTarget⦄ where
 pub from Rattle.core.specs.Lemmas.Auto use with_powers as default_tactic
 pub mod Digits
 pub mod Places
+pub mod Meeting
+pub mod Order
+pub mod Segments
+pub mod Triangles
+pub mod Regions

@@ -27,9 +27,9 @@ int_parts (negsuc n) = ring (reify atom) unfold alike in tt
 
 add_parts : (a b : ℤ) → up (a +ℤ b) + down a + down b ≡ down (a +ℤ b) + up a + up b
 add_parts a b =
-    let same :
-        positive_part (a +ℤ b) +ₙ negative_part a +ₙ negative_part b
-          ≡ negative_part (a +ℤ b) +ₙ positive_part a +ₙ positive_part b = omega integers in
+    let same : positive_part (a +ℤ b) +ₙ negative_part a +ₙ negative_part b
+        ≡ negative_part (a +ℤ b) +ₙ positive_part a +ₙ positive_part b =
+      omega integers in
     rw (← nat-add, ← nat-add, ← nat-add, ← nat-add) (ap nat same)
 
 pub int-add : (a b : ℤ) → int (a +ℤ b) ≡ int a + int b
@@ -42,11 +42,10 @@ int-neg a =
     rw (int_parts (neg_ℤ a), int_parts a, positive_part-neg a, negative_part-neg a)
       (ring (reify atom) unfold alike in tt)
 
-
 pub int-mul : (a b : ℤ) → int (a *ℤ b) ≡ int a * int b
 int-mul a b =
     rw (int_parts (a *ℤ b), int_parts a, int_parts b, positive_part-mul a b, negative_part-mul a b,
-      nat-add, nat-add, nat-mul, nat-mul, nat-mul, nat-mul)
+        nat-add, nat-add, nat-mul, nat-mul, nat-mul, nat-mul)
       (ring (reify atom) unfold alike in tt)
 
 pub ruleset casts = (int-add, int-mul, int-neg)
@@ -56,10 +55,8 @@ int-zero (pos zero) _ = refl
 int-zero (pos (suc n)) h =
     absurd
       (lin (≤_of_≡ ℚ_algebra _ _ h & nat_mono 1 (suc n) omega) (reify atom) unfold follows in tt)
-int-zero (negsuc n) h =
-    absurd
-      (lin (≤_of_≡ ℚ_algebra _ _ (sym h) & nat_mono 1 (suc n) omega) (reify atom) unfold follows
-        in tt)
+int-zero (negsuc n) h = absurd (
+    lin (≤_of_≡ ℚ_algebra _ _ (sym h) & nat_mono 1 (suc n) omega) (reify atom) unfold follows in tt)
 
 pub int-injective : (a b : ℤ) → int a ≡ int b → a ≡ b
 int-injective a b h =
