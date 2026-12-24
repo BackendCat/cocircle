@@ -1,0 +1,19 @@
+-- What the private functions say of each other. No public promise names these.
+
+from Prim.Native.Nat use ℕ, ◌^◌
+from Rattle.cocircle.types use digits-Digits as Digits
+from RattleIntegers.Integer use pos, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌-ℤ◌, ◌≤ℤ◌
+
+abbrev pub Small : (most : ℕ) (n : ℤ) → Type 0
+Small most n = (pos 0 -ℤ pos most ≤ℤ n) × (n ≤ℤ pos most)
+
+abbrev pub SmallDigits : (most : ℕ) → Digits → Type 0
+SmallDigits most n = Small most n.high × Small most n.middle × Small most n.low
+
+abbrev pub five : (c4 c3 c2 c1 c0 : ℤ) → ℤ
+five c4 c3 c2 c1 c0 =
+    let base = pos (2 ^ 43) in
+    (((c4 *ℤ base +ℤ c3) *ℤ base +ℤ c2) *ℤ base +ℤ c1) *ℤ base +ℤ c0
+
+abbrev pub number : Digits → ℤ
+number n = five (pos 0) (pos 0) n.high n.middle n.low
