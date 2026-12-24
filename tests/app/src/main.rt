@@ -1,0 +1,34 @@
+//! A verified program that uses every function. A library's contracts count only through such a program's verdict.
+
+#![targets("x86_64-linux")]
+#![total]
+
+use cocircle::{in_circle, in_triangle, on_segment, orientation, segments_meet, Point, Sign};
+
+fn main() -> u8
+    ensures { result ≡ 0 }
+{
+    if corners_are_on_a_circle() && middle_is_covered() { 0 } else { 1 }
+}
+
+// The corners a, b, c and d of the largest square that `i64` holds, counterclockwise from the lower left.
+
+fn corners_are_on_a_circle() -> bool
+    ensures { result ≡ true }
+{
+    let (a, b) = (Point { x: i64::MIN, y: i64::MIN }, Point { x: i64::MAX, y: i64::MIN });
+    let (c, d) = (Point { x: i64::MAX, y: i64::MAX }, Point { x: i64::MIN, y: i64::MAX });
+    match (orientation(a, b, c), in_circle(a, b, c, d)) {
+        (Sign::Positive, Sign::Zero) => true,
+        _ => false,
+    }
+}
+
+fn middle_is_covered() -> bool
+    ensures { result ≡ true }
+{
+    let (a, b) = (Point { x: i64::MIN, y: i64::MIN }, Point { x: i64::MAX, y: i64::MIN });
+    let (c, d) = (Point { x: i64::MAX, y: i64::MAX }, Point { x: i64::MIN, y: i64::MAX });
+    let middle = Point { x: 0, y: 0 };
+    on_segment(middle, a, c) && segments_meet(a, c, b, d) && in_triangle(middle, a, b, c)
+}
