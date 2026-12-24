@@ -1,0 +1,11 @@
+--- a/src/regions.rt
++++ b/src/regions.rt
+@@ -25,7 +25,7 @@ pub fn segments_meet(a: Point, b: Point, c: Point, d: Point) -> bool
+ pub fn in_triangle(p: Point, a: Point, b: Point, c: Point) -> bool
+     ensures { (result ≡ true) ↔ specs.InTriangle p a b c }
+ {
+-    let (ab, bc, ca) = (orientation(a, b, p), orientation(b, c, p), orientation(c, a, p));
++    let (ab, bc, ca) = (orientation(a, b, p), orientation(c, b, p), orientation(c, a, p));
+     match (ab, bc, ca) {
+         // The triangle is flat, and signs cannot tell where on its line it ends.
+         (Sign::Zero, Sign::Zero, Sign::Zero) => on_segment(p, a, b) || on_segment(p, b, c) || on_segment(p, c, a),

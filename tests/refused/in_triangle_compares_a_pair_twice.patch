@@ -1,0 +1,11 @@
+--- a/src/regions.rt
++++ b/src/regions.rt
+@@ -29,7 +29,7 @@ pub fn in_triangle(p: Point, a: Point, b: Point, c: Point) -> bool
+     match (ab, bc, ca) {
+         // The triangle is flat, and signs cannot tell where on its line it ends.
+         (Sign::Zero, Sign::Zero, Sign::Zero) => on_segment(p, a, b) || on_segment(p, b, c) || on_segment(p, c, a),
+-        _ => !(opposite(ab, bc) || opposite(bc, ca) || opposite(ca, ab)),
++        _ => !(opposite(ab, bc) || opposite(bc, ca) || opposite(ab, bc)),
+     }
+ }
+ 

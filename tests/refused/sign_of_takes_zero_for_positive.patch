@@ -1,0 +1,11 @@
+--- a/src/digits.rt
++++ b/src/digits.rt
+@@ -121,7 +121,7 @@ pub fn sign_of(n: Places) -> Sign
+         Err(sign) => return sign,
+     };
+ 
+-    if top > 0 {
++    if top >= 0 {
+         Sign::Positive
+     } else if top < 0 {
+         Sign::Negative

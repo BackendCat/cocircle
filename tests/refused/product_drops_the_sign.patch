@@ -1,0 +1,11 @@
+--- a/src/digits.rt
++++ b/src/digits.rt
+@@ -34,7 +34,7 @@ pub fn product(p: i128, q: i128) -> Digits
+     if (p < 0) == (q < 0) {
+         Digits { high, middle, low }
+     } else {
+-        Digits { high: -high, middle: -middle, low: -low }
++        Digits { high, middle, low }
+     }
+ }
+ 

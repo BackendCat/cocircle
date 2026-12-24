@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -69,7 +69,7 @@ fn square_distance(p: Point, q: Point) -> Digits
+     ensures small { specs.SmallDigits (2 ^ 44) result }
+ {
+     let (x, y) = (distance(p.x, q.x), distance(p.y, q.y));
+-    sum(product(x, x), product(y, y))
++    difference(product(x, x), product(y, y))
+ }
+ 
+ fn distance(from: i64, to: i64) -> i128

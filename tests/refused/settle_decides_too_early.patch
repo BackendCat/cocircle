@@ -1,0 +1,11 @@
+--- a/src/digits.rt
++++ b/src/digits.rt
+@@ -144,7 +144,7 @@ fn settle(top: i128, next: i128) -> Result<i128, Sign>
+     }
+ {
+     // From 2^50 on, the leading part outweighs what follows: at most 2^92 and a bit, against 2^50 * 2^43.
+-    if top >= 1 << 50 {
++    if top >= 1 << 40 {
+         return Err(Sign::Positive);
+     }
+     if top <= -(1 << 50) {

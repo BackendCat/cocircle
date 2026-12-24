@@ -1,0 +1,11 @@
+--- a/src/regions.rt
++++ b/src/regions.rt
+@@ -56,7 +56,7 @@ fn collinear(a: Point, b: Point, c: Point) -> bool
+ fn between(n: i64, a: i64, b: i64) -> bool
+     ensures { (result ≡ true) ↔ specs.Between n a b }
+ {
+-    (a <= n && n <= b) || (b <= n && n <= a)
++    (a <= n && n <= b)
+ }
+ 
+ fn opposite(i: Sign, j: Sign) -> bool

@@ -1,0 +1,11 @@
+--- a/src/digits.rt
++++ b/src/digits.rt
+@@ -70,7 +70,7 @@ pub fn times(m: Digits, n: Digits) -> Places
+     Places {
+         c4: wide(m.high, n.high),
+         c3: wide(m.high, n.middle) + wide(m.middle, n.high),
+-        c2: wide(m.high, n.low) + wide(m.middle, n.middle) + wide(m.low, n.high),
++        c2: wide(m.high, n.low) + wide(m.middle, n.low) + wide(m.low, n.high),
+         c1: wide(m.middle, n.low) + wide(m.low, n.middle),
+         c0: wide(m.low, n.low),
+     }

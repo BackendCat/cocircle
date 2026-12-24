@@ -1,0 +1,11 @@
+--- a/src/regions.rt
++++ b/src/regions.rt
+@@ -41,7 +41,7 @@ fn cross_inside(a: Point, b: Point, c: Point, d: Point) -> bool
+             × specs.Opposite (specs.cross c d a) (specs.cross c d b))
+     }
+ {
+-    opposite(orientation(a, b, c), orientation(a, b, d)) && opposite(orientation(c, d, a), orientation(c, d, b))
++    opposite(orientation(a, b, c), orientation(a, b, d)) && opposite(orientation(c, d, a), orientation(c, b, d))
+ }
+ 
+ fn collinear(a: Point, b: Point, c: Point) -> bool

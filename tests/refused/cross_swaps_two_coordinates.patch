@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -59,7 +59,7 @@ fn cross(a: Point, b: Point, c: Point) -> Digits
+     ensures small { specs.SmallDigits (2 ^ 44) result }
+ {
+     difference(
+-        product(distance(a.x, b.x), distance(a.y, c.y)),
++        product(distance(a.x, c.x), distance(a.y, b.y)),
+         product(distance(a.y, b.y), distance(a.x, c.x)),
+     )
+ }

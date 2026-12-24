@@ -1,0 +1,11 @@
+--- a/src/digits.rt
++++ b/src/digits.rt
+@@ -94,7 +94,7 @@ pub fn sum_of_three(l: Places, m: Places, n: Places) -> Places
+     Places {
+         c4: l.c4 + m.c4 + n.c4,
+         c3: l.c3 + m.c3 + n.c3,
+-        c2: l.c2 + m.c2 + n.c2,
++        c2: l.c2 + m.c2 + m.c2,
+         c1: l.c1 + m.c1 + n.c1,
+         c0: l.c0 + m.c0 + n.c0,
+     }

@@ -1,0 +1,11 @@
+--- a/src/regions.rt
++++ b/src/regions.rt
+@@ -7,7 +7,7 @@ use crate::{orientation, Point, Sign};
+ pub fn on_segment(p: Point, a: Point, b: Point) -> bool
+     ensures { (result ≡ true) ↔ specs.OnSegment p a b }
+ {
+-    collinear(a, b, p) && between(p.x, a.x, b.x) && between(p.y, a.y, b.y)
++    collinear(a, b, p) && between(p.x, a.x, b.x) && between(p.x, a.x, b.x)
+ }
+ 
+ /// Whether the segments from `a` to `b` and from `c` to `d` have a point in common. Touching is enough.

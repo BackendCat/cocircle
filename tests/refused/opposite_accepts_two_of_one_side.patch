@@ -1,0 +1,11 @@
+--- a/src/regions.rt
++++ b/src/regions.rt
+@@ -63,7 +63,7 @@ fn opposite(i: Sign, j: Sign) -> bool
+     ensures { (m n : ℤ) → i ≡ specs.sign m → j ≡ specs.sign n → (result ≡ true) ↔ specs.Opposite m n }
+ {
+     match (i, j) {
+-        (Sign::Negative, Sign::Positive) | (Sign::Positive, Sign::Negative) => true,
++        (Sign::Negative, Sign::Positive) | (Sign::Positive, Sign::Positive) => true,
+         _ => false,
+     }
+ }

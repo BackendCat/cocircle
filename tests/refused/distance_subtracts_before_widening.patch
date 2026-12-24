@@ -1,0 +1,9 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -76,5 +76,5 @@ fn distance(from: i64, to: i64) -> i128
+     ensures value { result ≡ to -ℤ from }
+     ensures small { specs.Small (2 ^ 64 - 1) result }
+ {
+-    to as i128 - from as i128
++    (to - from) as i128
+ }

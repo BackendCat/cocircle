@@ -1,0 +1,12 @@
+--- a/src/digits.rt
++++ b/src/digits.rt
+@@ -152,3 +152,9 @@ fn settle(top: i128, next: i128) -> Result<i128, Sign>
+     }
+     Ok(top * (1 << 43) + next)
+ }
++
++pub fn collected(n: Digits) -> Vec<i64> {
++    let mut digits = Vec::new();
++    digits.push(n.low);
++    digits
++}

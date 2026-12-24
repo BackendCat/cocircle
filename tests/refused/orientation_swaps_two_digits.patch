@@ -1,0 +1,13 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -36,8 +36,8 @@ pub fn orientation(a: Point, b: Point, c: Point) -> Sign
+         c4: 0,
+         c3: 0,
+         c2: area.high as i128,
+-        c1: area.middle as i128,
+-        c0: area.low as i128,
++        c1: area.low as i128,
++        c0: area.middle as i128,
+     })
+ }
+ 
