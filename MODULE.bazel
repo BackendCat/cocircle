@@ -1,0 +1,9 @@
+"""Exact 2D predicates for points with whole coordinates, in Rattle."""
+
+module(name = "cocircle")
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = ".cache/upstream/rattle",  # .bazelrc has this path too.
+)
