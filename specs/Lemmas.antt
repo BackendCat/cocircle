@@ -8,3 +8,4 @@ pub mod Triangles
 pub mod Signs
 pub mod Agreement
 pub mod Symmetry
+pub mod Boundary

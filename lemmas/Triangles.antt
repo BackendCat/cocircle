@@ -1,6 +1,6 @@
 -- When a point is in a triangle, by the signs of the three areas that it makes with the sides.
 
-from Rattle.cocircle.specs.Lemmas.Order use cancel-≤, not-negative
+from Rattle.cocircle.specs.Lemmas.Order use cancel, cancel-≤, not-negative
 from Rattle.cocircle.specs.Lemmas.Segments use along-x, along-y, at-start
 from Rattle.cocircle.specs use Between, InTriangle, OnSegment, Opposite, cross
 from Rattle.cocircle.specs.Lemmas.Plane use cross-turn
@@ -254,3 +254,30 @@ not-opposite p a b c inside opposite =
   where
     apart : (i j : ℤ) → Opposite i j → (pos 0 ≤ℤ i × pos 0 ≤ℤ j) ⊎ (i ≤ℤ pos 0 × j ≤ℤ pos 0) → ⊥
     apart i j opposite alike_sides = grind only (integers, opposite, alike_sides)
+
+-- A point in a nonflat triangle on the line AB has zero weight at C.
+pub on-edge-line : (p a b c : Point) → cross a b c ≢ pos 0 →
+    InTriangle p a b c → cross a b p ≡ pos 0 → OnSegment p a b
+on-edge-line p a b c nonflat (u, v, w, hu, hv, hw, some, x, y) line =
+    let same = area u v w p a b c x y in
+    let none = cancel (cross a b c) w nonflat
+          (commute (cross a b c) w ∙ sym same ∙ ap (λ n. (u +ℤ v +ℤ w) *ℤ n) line ∙
+            times-zero (u +ℤ v +ℤ w)) in
+    (u +ℤ v, v, omega only (integers, none, some), hv, omega only (integers, hu),
+      along u v p.x a.x b.x c.x (rw none at x), along u v p.y a.y b.y c.y (rw none at y))
+  where
+    commute : (m n : ℤ) → m *ℤ n ≡ n *ℤ m
+    commute m n = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
+
+    times-zero : (m : ℤ) → m *ℤ pos 0 ≡ pos 0
+    times-zero m = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
+
+    along : (u v n a b c : ℤ) →
+        (u +ℤ v +ℤ pos 0) *ℤ n ≡ u *ℤ a +ℤ v *ℤ b +ℤ pos 0 *ℤ c →
+        (u +ℤ v) *ℤ (n -ℤ a) ≡ v *ℤ (b -ℤ a)
+    along u v n a b c h = omega only (integers, h, split u v n a b c)
+      where
+        split : (u v n a b c : ℤ) →
+            (u +ℤ v) *ℤ (n -ℤ a) -ℤ v *ℤ (b -ℤ a)
+              ≡ (u +ℤ v +ℤ pos 0) *ℤ n -ℤ (u *ℤ a +ℤ v *ℤ b +ℤ pos 0 *ℤ c)
+        split u v n a b c = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
