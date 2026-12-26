@@ -3,9 +3,12 @@
 ## Start a project
 
 Run this beside the `cocircle` folder of [the setup](../README.md#install).
-It makes a project of six files and runs it.
+In Bash this creates a project of six files and runs it. It stops if
+`probe` already exists.
 
 ```sh
+(
+set -e
 mkdir probe
 cp cocircle/.bazelrc cocircle/.bazelversion probe/
 cp -r cocircle/examples/circle/{src,proofs} probe/
@@ -36,6 +39,7 @@ rattle_binary(
 )
 BUILD
 bazel run //:probe
+)
 ```
 
 Keep `proofs/Lib.antt`. It has the default tactic try what your own code
@@ -60,7 +64,8 @@ The six geometry predicates take `Point { x: i64, y: i64 }` by value.
 For the separate text reader, see [decimal coordinates](#bring-decimals-onto-the-grid). All three public types
 implement `Copy` and equality. `Point` and `Sign` also implement `Ord` and `Hash`.
 Points sort by x, then y. Signs sort from negative to positive.
-None implements `Debug`. There are no preconditions or error values.
+None implements `Debug`. The six geometry tests have no preconditions or error values.
+The separate decimal reader returns `None` on bad input.
 
 The query point comes first in `on_segment` and `in_triangle` and last in
 `in_circle` and `circle_side`. All arguments have one type, so the compiler accepts a mix-up.

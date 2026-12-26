@@ -3,6 +3,8 @@
 Six exact plane geometry tests for CAD drawings, maps and meshes on a
 whole-number grid. Each coordinate can be any signed 64-bit integer.
 `parse_fixed` reads decimal coordinates on that grid without rounding.
+Use the same number of decimal places for every point on both axes.
+A different scale can turn a circle into an ellipse.
 
 To use it in your own Rattle project, copy the [complete example](docs/first-use.md) and build it. Before you move to a newer version, read [what can change](docs/guarantees.md#using-another-release).
 
@@ -51,7 +53,7 @@ fn main() {
 }
 ```
 
-The [program](examples/circle) tries clockwise corners, a square and a flat triple.
+The [program](examples/circle) tries clockwise corners, a square and three points on a line.
 
 ```text
 inside
@@ -62,7 +64,7 @@ no unique circle
 ## Install
 
 On x86-64-v3 Linux, install [Bazelisk](https://bazel.build/install/bazelisk)
-as `bazel`, GCC, Git, Python 3, curl, tar and zstd. `tools/setup.sh`
+as `bazel`, Bash, GCC, Git, Python 3, curl, sha256sum, GNU tar and zstd. `tools/setup.sh`
 fetches the [unofficial Rattle build](https://github.com/BackendCat/rattle-prebuilt/releases/download/rattle-3237c1496/rattle-3237c1496-linux-x86_64.tar.zst)
 and checks its SHA-256. The last line proves and runs the example.
 
@@ -108,8 +110,8 @@ project, [paste this block](docs/api.md#start-a-project), which writes all six f
 |---|---|
 | `orientation(a,b,c)` | Positive for a left turn with y up, Negative for right, Zero on a line |
 | `parse_fixed(text, places)` | Read ASCII bytes at exactly this many decimal places. Returns `None` for a bad spelling or an out-of-range result |
-| `circle_side(a,b,c,p)` | Inside, On or Outside in either winding. NoCircle for a flat or repeated triple |
-| `in_circle(a,b,c,p)` | For a nonzero turn, the same sign means inside, Zero on, the other sign outside |
+| `circle_side(a,b,c,p)` | Inside, On or Outside for clockwise or anticlockwise corners. NoCircle for collinear or repeated corners |
+| `in_circle(a,b,c,p)` | Compare with `orientation(a,b,c)`. For a nonzero turn, matching signs mean inside, Zero on, opposite signs outside |
 | `on_segment(p,a,b)` | On AB, including the ends |
 | `segments_meet(a,b,c,d)` | AB and CD touch, overlap or cross, even between grid points |
 | `in_triangle(p,a,b,c)` | Inside or on the boundary, including a segment or point if flat |
@@ -148,9 +150,11 @@ Run `tools/compare.sh` with Rust installed. [Inputs, method and full grid](docs/
 
 - Rounding decimals onto the grid can move a point across an edge, so use
   one common scale with `parse_fixed`. [How to scale](docs/api.md#bring-decimals-onto-the-grid).
+- The query point is the first argument to `on_segment` and `in_triangle`,
+  the last to `circle_side` and `in_circle`. The compiler accepts either order.
 - Screen coordinates with y down reverse left and right.
 - No intersection coordinates, tolerance, triangulation or tie rule.
-  On an exact tie, keeping the current diagonal avoids flipping back.
+  If all four corners lie on one circle, keep the current diagonal to avoid flipping back and forth.
 - Only x86-64 Linux. The compiler and proof checker are trusted.
 
 ## Documentation

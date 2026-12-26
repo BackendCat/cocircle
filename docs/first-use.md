@@ -1,6 +1,13 @@
-# Detect a vehicle stopped on a crossing
+# Check whether a stopped vehicle is on a crossing
 
-This caller uses the public cocircle tag `v0.2.0`. The caller proves the result agrees with on_segment, even at an endpoint. It combines point-meets with same-answer. The check in Rattle.check.crate.needs is the binary target name. Rename it if the target changes.
+The example treats a stationary vehicle as a point and the crossing as a
+line segment. It checks whether the point lies on the segment, including
+either end. It cannot tell whether the vehicle has stopped or how wide it is.
+
+With cocircle `v0.2.0`, `point-meets` relates a segment of zero length to
+a point. The proof uses `same-answer` to show that `segments_meet(p,p,a,b)`
+and `on_segment(p,a,b)` always agree. If you rename the binary target
+`check`, change `check` in `Rattle.check.crate.needs` to the new name too.
 
 Start in an empty directory on x86-64 Linux with AVX2. Use Bash, Git, GCC, Python 3, curl,
 GNU tar, zstd, sha256sum and Bazelisk installed as `bazel`. The compiler
