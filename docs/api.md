@@ -2,18 +2,16 @@
 
 ## Start a project
 
-Run this beside the `cocircle` folder of [the setup](../README.md#install).
-In Bash this creates a project of six files and runs it. It stops if
-`probe` already exists.
+Run this Bash script beside the [installed](../README.md#install) `cocircle` folder.
+It stops if `probe` exists.
 
 ```sh
 (
-set -e
-mkdir probe
-cp cocircle/.bazelrc cocircle/.bazelversion probe/
-cp -r cocircle/examples/circle/{src,proofs} probe/
-cd probe
-cat > MODULE.bazel <<'MODULE'
+mkdir probe &&
+cp cocircle/.bazelrc cocircle/.bazelversion probe/ &&
+cp -r cocircle/examples/circle/{src,proofs} probe/ &&
+cd probe &&
+cat > MODULE.bazel <<'MODULE' &&
 bazel_dep(name = "cocircle")
 git_override(
     module_name = "cocircle",
@@ -27,7 +25,7 @@ local_path_override(
     path = "../cocircle/.cache/upstream/rattle",
 )
 MODULE
-cat > BUILD.bazel <<'BUILD'
+cat > BUILD.bazel <<'BUILD' &&
 load("@rattle//bazel:rules.bzl", "rattle_binary")
 
 rattle_binary(
