@@ -1,7 +1,6 @@
 # What cocircle promises
 
-These promises cover six geometric predicates and a [decimal reader](../src/decimal.rt) on x86-64 Linux. They use a plane
-with x increasing to the right and y upwards.
+These promises cover six geometric predicates and a [decimal reader](../src/decimal.rt) on x86-64-v3 Linux with AVX enabled. The x axis points right and y points up.
 
 **Proof** means AnTT checked the named contract or theorem. An ordinary
 postcondition describes a result only if the call returns. The six predicates are total, take every input of their types and have no error result.
@@ -82,7 +81,7 @@ In addition to the geometric predicates above, the library offers
 
 - The mathematical definitions above must express the intended geometry. A mistake there can give a proved answer to the wrong question.
 - AnTT and the Rattle compiler at [the pinned revision](../MODULE.bazel) must check and translate the program faithfully. A fault can invalidate a verdict or change a result. Recheck the final program when changing the toolchain or library.
-- The target needs working hardware, enough stack and time to run. Stack exhaustion can stop the process before an answer.
+- Allow enough stack and time on working hardware. Stack exhaustion can stop a run.
 
 ## What we do not promise
 

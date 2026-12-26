@@ -9,7 +9,7 @@ a point. The proof uses `same-answer` to show that `segments_meet(p,p,a,b)`
 and `on_segment(p,a,b)` always agree. If you rename the binary target
 `check`, change `check` in `Rattle.check.crate.needs` to the new name too.
 
-Start in an empty directory on x86-64 Linux with AVX2. Use Bash, Git, GCC, Python 3, curl,
+Use an empty folder on AVX-enabled x86-64-v3 Linux. Use Bash, Git, GCC, Python 3, curl,
 GNU tar, zstd, sha256sum and Bazelisk installed as `bazel`. The compiler
 archive is the unofficial Rattle build used in CI. The root module supplies
 all overrides, including those needed by dependencies.
