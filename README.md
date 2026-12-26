@@ -9,7 +9,7 @@ whole-number grid. Each coordinate can be any signed 64-bit integer.
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](#license)
 
 Rattle is a Rust-like language that checks proofs about code. It is a
-research preview. For floating coordinates, hulls or a triangulator,
+research preview. For floating coordinates or hulls,
 see [other libraries](#other-libraries).
 
 ## Example
@@ -72,7 +72,8 @@ tools/check-all.sh
 ```
 
 The first build also proves Rattle's standard library. Allow several
-minutes. [Use cocircle from your project](docs/api.md) or
+minutes. The last command includes 30 planted bugs. For just the
+library use `bazel build //:cocircle`. [Use cocircle from your project](docs/api.md) or
 [build Rattle from source](docs/verification.md#tools).
 
 ## Library
@@ -102,8 +103,8 @@ answers the geometric question in both directions.
 
 ## Speed
 
-Median nanoseconds per call on an AMD EPYC 9575F. All three took the
-same exactly representable `i32` inputs where their operations overlap.
+Median nanoseconds per call on an AMD EPYC 9575F. The shared
+queries use the same `i32` points, exact in all three representations.
 
 | Query | cocircle | rattle-ds | Rust robust |
 |---|---:|---:|---:|
@@ -118,7 +119,7 @@ Run `tools/compare.sh` with Rust installed. [Inputs, method and full grid](docs/
 - Rounding decimals onto the grid can move a point across an edge, so check the conversion yourself.
 - Screen coordinates with y down reverse left and right.
 - No intersection coordinates, tolerance, triangulation or tie rule.
-  For a legal edge flip, keeping the current diagonal on a tie avoids flipping back.
+  On an exact tie, keeping the current diagonal avoids flipping back.
 - Only x86-64 Linux. The compiler and proof checker are trusted.
 
 ## Documentation

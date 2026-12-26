@@ -60,10 +60,17 @@ See [a caller that uses the proofs](../tests/app/proofs/Lib.antt).
 | For a covered point of a nonflat triangle, a Zero turn against AB means it is on segment AB and conversely. | proof | `triangle-edge` |
 | `segments_meet(p,p,a,b)` and `in_triangle(p,a,b,a)` both equal `on_segment(p,a,b)`. | proof | `point-meets`, `triangle-repeat`, `three_ways` |
 
+## The compiled programs
+
+| Promise | Held by | Where |
+|---|---|---|
+| The first example prints inside for the clockwise query, on for the square and no unique circle for the flat triple. | tests | [position and main](../examples/circle/src/main.rt), [step_proved](../tools/check-all.sh) |
+| All five compiled answers agree with a separate model for the two small grids, a flat extension and 100,000 seeded cases. | tests | [expected, quadruples and main](../tests/differential/run.py) |
+
 ## What we rely on
 
 - The mathematical definitions above must express the intended geometry. A mistake there can give a proved answer to the wrong question.
-- AnTT and the Rattle compiler must check and translate the program faithfully. A fault can invalidate a verdict or change a result. Recheck the final program when changing the toolchain or library.
+- AnTT and the Rattle compiler at [the pinned revision](../MODULE.bazel) must check and translate the program faithfully. A fault can invalidate a verdict or change a result. Recheck the final program when changing the toolchain or library.
 - The target needs working hardware, enough stack and time to run. Stack exhaustion can stop the process before an answer.
 
 ## What we do not promise
