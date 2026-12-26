@@ -1,38 +1,56 @@
 # Using cocircle
 
-## Start a caller
+## Start a project
 
-After [setup](../README.md#install), run this from the cocircle checkout.
-It creates a sibling directory with its own Bazel module. The two
-`local_path_override` entries belong in the caller, even if a dependency
-has its own override.
+Run this beside the `cocircle` folder of [the setup](../README.md#install).
+It makes a project of six files and runs it.
 
 ```sh
-mkdir ../probe
-cp .bazelrc .bazelversion ../probe/
-cp -r examples/circle/{src,proofs} ../probe/
-cd ../probe
+mkdir probe
+cp cocircle/.bazelrc cocircle/.bazelversion probe/
+cp -r cocircle/examples/circle/{src,proofs} probe/
+cd probe
 cat > MODULE.bazel <<'MODULE'
-bazel_dep(name = "rattle")
-local_path_override(module_name = "rattle", path = "../cocircle/.cache/upstream/rattle")
 bazel_dep(name = "cocircle")
-local_path_override(module_name = "cocircle", path = "../cocircle")
+git_override(
+    module_name = "cocircle",
+    remote = "https://github.com/BackendCat/cocircle.git",
+    tag = "v0.1.0",
+)
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "../cocircle/.cache/upstream/rattle",
+)
 MODULE
 cat > BUILD.bazel <<'BUILD'
 load("@rattle//bazel:rules.bzl", "rattle_binary")
 
 rattle_binary(
     name = "probe",
-    deps = ["@cocircle//:cocircle", "@rattle//library/std"],
+    deps = [
+        "@cocircle//:cocircle",
+        "@rattle//library/std",
+    ],
 )
 BUILD
 bazel run //:probe
 ```
 
-This assumes the checkout is named `cocircle`. The program prints
-`inside`, `on`, then `no unique circle`. When adding the library to an
-existing binary, keep the same Rattle revision and add
-`@cocircle//:cocircle` to its dependencies.
+Keep `proofs/Lib.antt`. It has the default tactic try what your own code
+has to prove, for instance that `x + 1` does not overflow. Without that
+file the build refuses the first such line.
+
+The program prints `inside`, `on`, then `no unique circle`. Bazel keeps
+results for each project, so the first build here proves the standard
+library once more. The line `build --disk_cache=~/.cache/bazel-disk` in
+`~/.bazelrc`, set before the first build of all, lets projects share it. This block
+then took one minute instead of twelve.
+
+Bazel reads overrides only from the project that you build, so yours
+has to name both, and Rattle has to be the revision above. To build
+against a checkout of cocircle, use `local_path_override` for it too.
 
 ## Points and calls
 

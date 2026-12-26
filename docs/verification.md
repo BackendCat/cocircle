@@ -68,7 +68,7 @@ not show that the contract rules out every implementation of that bug.
 
 The [workflow](../.github/workflows/proved.yml) uses one caller workspace
 for all five steps. To use your own, set `RATTLE_WORKSPACE` to its absolute
-path. It needs both dependencies as in [the caller](api.md#start-a-caller).
+path. It needs both dependencies as in [the caller](api.md#start-a-project).
 By default the mutation copy has its own Bazel workspace and builds the
 standard library again.
 

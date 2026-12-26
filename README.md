@@ -9,8 +9,9 @@ whole-number grid. Each coordinate can be any signed 64-bit integer.
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](#license)
 
 Rattle is a Rust-like language that checks proofs about code. It is a
-research preview. For floating coordinates or hulls,
-see [other libraries](#other-libraries).
+research preview. Trying cocircle takes about 15 minutes and 10 GB of disk,
+see [Install](#install). For floating coordinates or hulls, see
+[other libraries](#other-libraries).
 
 ## Example
 
@@ -61,20 +62,42 @@ no unique circle
 ## Install
 
 On x86-64-v3 Linux, install [Bazelisk](https://bazel.build/install/bazelisk)
-as `bazel`, GCC, Git, Python 3, curl, tar and zstd. From a fresh clone,
-these commands fetch the [unofficial Rattle build](https://github.com/BackendCat/rattle-prebuilt),
-check its SHA-256, prove and run the example, then run all checks.
+as `bazel`, GCC, Git, Python 3, curl, tar and zstd. `tools/setup.sh`
+fetches the [unofficial Rattle build](https://github.com/BackendCat/rattle-prebuilt)
+and checks its SHA-256. The next line proves and runs the example.
 
 ```sh
+git clone https://github.com/BackendCat/cocircle.git
+cd cocircle
 tools/setup.sh
 bazel run //examples/circle
-tools/check-all.sh
 ```
 
-The first build also proves Rattle's standard library. Allow several
-minutes. The last command includes 30 planted bugs. For just the
-library use `bazel build //:cocircle`. [Use cocircle from your project](docs/api.md) or
-[build Rattle from source](docs/verification.md#tools).
+The first build also proves Rattle's standard library. On 8 cores that
+took 11 to 14 minutes, 9 GiB of memory and 10 GB of disk. `tools/check-all.sh`
+runs [all checks](docs/verification.md#checks), 30 planted bugs included.
+
+In your own project, `MODULE.bazel` names both dependencies:
+
+```starlark
+bazel_dep(name = "cocircle")
+git_override(
+    module_name = "cocircle",
+    remote = "https://github.com/BackendCat/cocircle.git",
+    tag = "v0.1.0",
+)
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    # The rattle/ folder of Rattle at 3237c1496bb7566637d2bacf51c67d8c984d4e56
+    path = "../cocircle/.cache/upstream/rattle",
+)
+```
+
+Add `"@cocircle//:cocircle"` to the `deps` of your target. For a new
+project, [paste this block](docs/api.md#start-a-project), which writes all six files.
+[Building Rattle from source](docs/verification.md#tools) also works.
 
 ## Library
 
