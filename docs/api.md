@@ -59,10 +59,13 @@ against a checkout of cocircle, use `local_path_override` for it too.
 All arguments are `Point { x: i64, y: i64 }`, passed by value. Both types
 implement `Copy` and equality. There are no preconditions or error values.
 
+The query point comes first in `on_segment` and `in_triangle` and last in
+`in_circle`. All arguments have one type, so the compiler accepts a mix-up.
+
 | Call | Contract in [the specification](../specs/Lib.antt) |
 |---|---|
 | `orientation(a,b,c) -> Sign` | Sign of twice the oriented area of ABC. A left turn is `Sign::Positive` with y up. |
-| `in_circle(a,b,c,p) -> Sign` | Sign of the determinant with rows `(x,y,x*x+y*y,1)` for A, B, C, P, in that order. |
+| `in_circle(a,b,c,p) -> Sign` | Sign of the determinant with rows `(x,y,x*x+y*y,1)` for A, B, C, P, in that order. The specification has it expanded around P. |
 | `on_segment(p,a,b) -> bool` | `OnSegment` means P is A plus a rational fraction of B minus A, from 0 through 1. |
 | `segments_meet(a,b,c,d) -> bool` | `SegmentsMeet` requires a common point of the two closed segments. Its coordinates may be fractions. |
 | `in_triangle(p,a,b,c) -> bool` | `InTriangle` means P is a weighted mean of the corners with nonnegative integer weights of positive sum. |
@@ -89,9 +92,12 @@ Reversing the first three corners reverses both nonzero signs.
 Repeated points give a zero determinant. Treat duplicate vertices
 separately. No predicate checks mesh connectivity or constraints.
 
-For decimals, parse in a common unit that preserves each value exactly
+## Bring decimals onto the grid
+
+Parse in a common unit that preserves each value exactly
 and check the scaled integers fit. For instance 1.25 and 1.26 become
-125 and 126 in hundredths. One scale per axis can turn circles into
+125 and 126 in hundredths. The grid is large: in nanometres it reaches
+9.2 million kilometres each way. One scale per axis can turn circles into
 ellipses. Avoid passing through floating point when reading large integers.
 
 ## Prove a caller

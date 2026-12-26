@@ -139,7 +139,8 @@ Run `tools/compare.sh` with Rust installed. [Inputs, method and full grid](docs/
 
 ## Limits
 
-- Rounding decimals onto the grid can move a point across an edge, so check the conversion yourself.
+- Rounding decimals onto the grid can move a point across an edge, so check
+  the conversion yourself. [How to scale](docs/api.md#bring-decimals-onto-the-grid).
 - Screen coordinates with y down reverse left and right.
 - No intersection coordinates, tolerance, triangulation or tie rule.
   On an exact tie, keeping the current diagonal avoids flipping back.
