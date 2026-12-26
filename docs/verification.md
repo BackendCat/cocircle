@@ -44,7 +44,7 @@ needs network access for dependencies. The archive hash in
 [setup.sh](../tools/setup.sh) identifies the unofficial compiler.
 If you build [Rattle from source](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#building-from-source),
 use revision `3237c1496bb7566637d2bacf51c67d8c984d4e56`. In place of
-`tools/setup.sh`, link the checkout containing both `rattle/` and `antt/`.
+`tools/setup.sh`, link the root containing `rattle/`, `antt/` and `x86-model/`.
 
 ```sh
 mkdir -p .cache
