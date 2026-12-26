@@ -26,10 +26,24 @@ def main():
     compare("square", sample(square), CIRCLE)
     compare("random segment", scattered, ON)
     compare("random meeting", scattered, MEET)
+    compare("random triangle", scattered, [(RATTLE, "triangle")])
 
     wide = sample(lambda: [random.randrange(-(2**63), 2**63) for _ in range(8)])
-    for predicate in ("turn", "circle", "on", "meet", "triangle"):
-        compare("i64 " + predicate, wide, [(RATTLE, predicate)])
+    # Exactly half the calls leave the i32 grid. Shuffle to defeat simple branch prediction.
+    half = COUNT // 2
+    rows = scattered.splitlines(keepends=True)[:half] + wide.splitlines(keepends=True)[:half]
+    random.shuffle(rows)
+    assert sum(all(-(2**31) <= int(n) < 2**31 for n in row.split()[:6]) for row in rows) == half
+    mixed = b"".join(rows)
+    for label, batch in (("i64", wide), ("mixed", mixed)):
+        for predicate in ("turn", "circle", "on", "meet", "triangle"):
+            compare(f"{label} {predicate}", batch, [(RATTLE, predicate)])
+
+    for label, bits in (("flat", 31), ("wide flat", 63)):
+        batch = sample(lambda: flat(bits))
+        for predicate in ("turn", "on", "meet", "triangle"):
+            compare(f"{label} {predicate}", batch, [(RATTLE, predicate)])
+    compare("large square", sample(large_square), [(RATTLE, "circle")])
 
 
 def number():
@@ -48,11 +62,26 @@ def square():
     return [x, y, -y, x, -x, -y, y, -x]
 
 
+def flat(bits):
+    # Overlapping segments and a point in a flat triangle.
+    limit = 2 ** (bits - 1)
+    x, y = (random.randrange(-limit, limit) for _ in range(2))
+    return [2 * x, 2 * y, -x, -y, 0, 0, x, y]
+
+
+def large_square():
+    x, y = (random.randrange(-(2**62), 2**62) for _ in range(2))
+    return [x, y, -y, x, -x, -y, y, -x]
+
+
 def sample(make):
     return "".join(" ".join(map(str, make())) + "\n" for _ in range(COUNT)).encode()
 
 
 def compare(name, rows, commands):
+    baseline = os.environ.get("COCIRCLE_BASELINE")
+    if baseline:
+        commands = [(baseline, commands[0][1]), *commands]
     times = {command: [] for command in commands}
     expected = None
     for run in range(16):
