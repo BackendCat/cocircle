@@ -48,3 +48,6 @@ in_triangle_accepts_the_outside | expected type `way.after-if-opposite-else.valu
 
 # the whole crate
 a_new_function_allocates | goal .*effects
+side_clockwise | `circle_side` has goals
+side_tie | `circle_side` has goals
+side_flat | `circle_side` has goals

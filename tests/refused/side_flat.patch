@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -113,7 +113,7 @@
+     ensures { result ≡ specs.side (specs.sign (specs.cross a b c)) (specs.sign (specs.circle a b c p)) }
+ {
+     match orientation(a, b, c) {
+-        Sign::Zero => CircleSide::NoCircle,
++        Sign::Zero => CircleSide::On,
+         Sign::Positive => match in_circle(a, b, c, p) {
+             Sign::Positive => CircleSide::Inside,
+             Sign::Zero => CircleSide::On,

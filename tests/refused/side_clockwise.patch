@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -120,7 +120,7 @@
+             Sign::Negative => CircleSide::Outside,
+         },
+         Sign::Negative => match in_circle(a, b, c, p) {
+-            Sign::Negative => CircleSide::Inside,
++            Sign::Negative => CircleSide::Outside,
+             Sign::Zero => CircleSide::On,
+             Sign::Positive => CircleSide::Outside,
+         },
