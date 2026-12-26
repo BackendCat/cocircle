@@ -69,7 +69,7 @@ The differential test checks one flat extension, every ordered quadruple
 from three nine-point grids, 16 changes near the fast path limits
 and 100,000 seeded cases. That gives 119,700 quadruples. The first
 grid uses 0, 1, 2. The other two use the minimum, zero and maximum
-of `i32` and `i64` respectively. Each change moves one coordinate
+of `i64` and `i32` respectively. Each change moves one coordinate
 of an `i32` square one step inside or outside the grid.
 Generated cases include perturbed lines and squares. The proof checker
 does not establish that the Python model or printed text is right.
