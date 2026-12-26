@@ -9,3 +9,4 @@ pub mod Signs
 pub mod Agreement
 pub mod Symmetry
 pub mod Boundary
+pub mod Bounds
