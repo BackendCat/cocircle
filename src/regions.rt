@@ -4,6 +4,7 @@
 use crate::{orientation, Point, Sign};
 
 /// Whether `p` is on the segment from `a` to `b`, ends included.
+#[inline(always)]
 pub fn on_segment(p: Point, a: Point, b: Point) -> bool
     ensures { (result ≡ true) ↔ specs.OnSegment p a b }
 {
