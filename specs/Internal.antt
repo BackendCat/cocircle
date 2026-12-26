@@ -37,3 +37,9 @@ MapCoordinate x = (pos 0 -ℤ pos (2 ^ 31) ≤ℤ x) × (x <ℤ pos (2 ^ 31))
 
 abbrev pub MapPoint : Point → Type 0
 MapPoint p = MapCoordinate p.x × MapCoordinate p.y
+
+abbrev pub lift : Point → ℤ
+lift p = p.x *ℤ (p.x +ℤ pos 1) +ℤ p.y *ℤ (p.y +ℤ pos 1)
+
+abbrev pub minor : Point → Point → ℤ
+minor a b = a.x *ℤ b.y -ℤ a.y *ℤ b.x

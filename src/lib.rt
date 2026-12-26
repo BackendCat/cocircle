@@ -40,6 +40,13 @@ pub fn orientation(a: Point, b: Point, c: Point) -> Sign
         return map::turn(a, b, c);
     }
 
+    wide_turn(a, b, c)
+}
+
+#[inline(never)]
+fn wide_turn(a: Point, b: Point, c: Point) -> Sign
+    ensures { result ≡ specs.sign (specs.cross a b c) }
+{
     let area = cross(a, b, c);
     sign_of(Places {
         c4: 0,
@@ -56,6 +63,10 @@ pub fn orientation(a: Point, b: Point, c: Point) -> Sign
 pub fn in_circle(a: Point, b: Point, c: Point, d: Point) -> Sign
     ensures { result ≡ specs.sign (specs.circle a b c d) }
 {
+    if (map::extent(a) | map::extent(b) | map::extent(c) | map::extent(d)) < 1 << 32 {
+        return map::circle(a, b, c, d);
+    }
+
     sign_of(sum_of_three(
         times(square_distance(d, a), cross(d, b, c)),
         times(square_distance(d, b), cross(d, c, a)),
