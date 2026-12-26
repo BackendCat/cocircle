@@ -37,7 +37,7 @@ opposite_accepts_two_of_one_side | `regions-opposite` has goals
 # in_triangle
 in_triangle_forgets_that_it_may_be_flat | has no field `after-if-on_segment`
 in_triangle_tests_a_side_twice_when_flat | expected type `OnSegment known.args.p known.args.c known.args.a
-in_triangle_compares_a_pair_twice | known.args.c known.args.a known.args.p
+in_triangle_compares_a_pair_twice | but this has type `orientation-ensures-as-written .*known.args.c known.args.a known.args.p known.orientation-3.result
 in_triangle_walks_a_side_backwards | expected type `cross known.args.b known.args.c known.args.p
 in_triangle_accepts_the_outside | expected type `way.after-if-opposite-else.value
 

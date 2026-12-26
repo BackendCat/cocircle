@@ -47,8 +47,8 @@ check() { # check NAME PLACE
   apply_patch "$patch" || { echo "FAIL $1: the patch does not apply"; return 1; }
   (proved_build) >"$log" 2>&1 || status=$?
   apply_patch -R "$patch" || exit 1
-  if [ "$status" -eq 0 ]; then
-    echo "FAIL $1: the build passed"
+  if [ "$status" -ne 1 ]; then
+    echo "FAIL $1: expected a failed build (exit 1), got $status"
     return 1
   fi
   grep -qE "$2" "$log" || { echo "FAIL $1: refused, but not at $2"; return 1; }

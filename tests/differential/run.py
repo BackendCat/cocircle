@@ -99,6 +99,8 @@ def near_a_circle():
 
 
 def quadruples(count):
+    # All three edge turns vanish, even beyond the end of a collapsed triangle.
+    yield ((0, 0), (1, 0), (2, 0), (3, 0))
     small = list(itertools.product(range(3), repeat=2))
     yield from itertools.product(small, repeat=4)
     extreme = list(itertools.product([LEAST, 0, MOST], repeat=2))
