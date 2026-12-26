@@ -11,3 +11,4 @@ pub mod Symmetry
 pub mod Boundary
 pub mod Bounds
 pub mod Disc
+pub mod Collinear
