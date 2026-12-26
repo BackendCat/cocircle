@@ -1,3 +1,131 @@
 # cocircle
 
-Exact orientation and in-circle tests for points with `i64` coordinates, in Rattle. Work in progress.
+Five exact plane geometry tests for CAD drawings, maps and meshes on a
+whole-number grid. Each coordinate can be any signed 64-bit integer.
+
+[![proved build](https://github.com/BackendCat/cocircle/actions/workflows/proved.yml/badge.svg)](https://github.com/BackendCat/cocircle/actions/workflows/proved.yml)
+[![Rattle at commit 3237c14](https://img.shields.io/badge/Rattle-3237c14-5cc8b8)](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56)
+[![platform: x86-64 Linux](https://img.shields.io/badge/platform-x86--64%20Linux-e9a93c)](#limits)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](#license)
+
+Rattle is a Rust-like language that checks proofs about code. It is a
+research preview. For floating coordinates, hulls or a triangulator,
+see [other libraries](#other-libraries).
+
+## Example
+
+Which side of the circle through three corners is a point on?
+Check the turn first. Three points on a line can give a positive
+`in_circle` sign even though they do not determine a circle.
+
+```rust
+#![targets("x86_64-linux")]
+
+use cocircle::{in_circle, orientation, Point, Sign};
+
+fn position(a: Point, b: Point, c: Point, p: Point) -> &'static str {
+    let turn = orientation(a, b, c);
+    if turn == Sign::Zero {
+        return "no unique circle";
+    }
+    let side = in_circle(a, b, c, p);
+    if side == Sign::Zero {
+        "on"
+    } else if side == turn {
+        "inside"
+    } else {
+        "outside"
+    }
+}
+
+#[unconfined]
+fn main() {
+    let a = Point { x: 0, y: 0 };
+    let b = Point { x: 4, y: 0 };
+    let c = Point { x: 0, y: 4 };
+    let p = Point { x: 2, y: 2 };
+    println!("{}", position(a, c, b, p));
+    println!("{}", position(a, b, c, Point { x: 4, y: 4 }));
+    println!("{}", position(a, b, Point { x: 2, y: 0 }, p));
+}
+```
+
+The [program](examples/circle) tries clockwise corners, a square and a flat triple.
+
+```text
+inside
+on
+no unique circle
+```
+
+## Install
+
+On x86-64-v3 Linux, install [Bazelisk](https://bazel.build/install/bazelisk)
+as `bazel`, GCC, Git, Python 3, curl, tar and zstd. From a fresh clone,
+these commands fetch the [unofficial Rattle build](https://github.com/BackendCat/rattle-prebuilt),
+check its SHA-256, prove and run the example, then run all checks.
+
+```sh
+tools/setup.sh
+bazel run //examples/circle
+tools/check-all.sh
+```
+
+The first build also proves Rattle's standard library. Allow several
+minutes. [Use cocircle from your project](docs/api.md) or
+[build Rattle from source](docs/verification.md#tools).
+
+## Library
+
+`Point { x: i64, y: i64 }` and `Sign::{Negative, Zero, Positive}` are the only types.
+
+| Call | Answer |
+|---|---|
+| `orientation(a,b,c)` | Positive for a left turn with y up, Negative for right, Zero on a line |
+| `in_circle(a,b,c,p)` | For a nonzero turn, the same sign means inside, Zero on, the other sign outside |
+| `on_segment(p,a,b)` | On AB, including the ends |
+| `segments_meet(a,b,c,d)` | AB and CD touch, overlap or cross, even between grid points |
+| `in_triangle(p,a,b,c)` | Inside or on the boundary, including a segment or point if flat |
+
+## Other libraries
+
+- [rattle-ds](https://github.com/omnet-systems/rattle-ds) has exact `i32` turns and segments, convex hulls and polygon queries.
+- [Rust robust](https://docs.rs/robust/1.2.0/robust/) has adaptive predicates for floating coordinates.
+- [meshR](https://github.com/shubhs650/meshR) meshes STEP models and has 3D predicates.
+
+## Guarantees
+
+Every call terminates without panic, heap allocation or I/O. Both signs
+match integer determinants without overflow or rounding. Each Boolean
+answers the geometric question in both directions.
+[All guarantees and their proofs](docs/guarantees.md).
+
+## Speed
+
+Median nanoseconds per call on an AMD EPYC 9575F. All three took the
+same exactly representable `i32` inputs where their operations overlap.
+
+| Query | cocircle | rattle-ds | Rust robust |
+|---|---:|---:|---:|
+| Random turn | 19.2 | 1.6 | 7.7 |
+| Random circle | 52.2 | - | 10.7 |
+| Circle through square corners, exact tie | 45.2 | - | 364.7 |
+
+Run `tools/compare.sh` with Rust installed. [Inputs, method and full grid](docs/verification.md#speed).
+
+## Limits
+
+- Rounding decimals onto the grid can move a point across an edge, so check the conversion yourself.
+- Screen coordinates with y down reverse left and right.
+- No intersection coordinates, tolerance, triangulation or tie rule.
+  For a legal edge flip, keeping the current diagonal on a tie avoids flipping back.
+- Only x86-64 Linux. The compiler and proof checker are trusted.
+
+## Documentation
+
+[API and a mesh example](docs/api.md) | [Verification](docs/verification.md) |
+[Changelog](CHANGELOG.md) | [Contributing](CONTRIBUTING.md) | [Security](SECURITY.md)
+
+## License
+
+[MIT](LICENSE), with [Apache-2.0 proof code from meshR](third_party/README.md).
