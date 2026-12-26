@@ -80,7 +80,7 @@ pub circle-is-power : (m r : ℤ) (u a b c d : Point)
 circle-is-power m r u a b c d on_a on_b on_c =
     by-any-centre m u a b c d ∙ rw (on_a, on_b, on_c) (gather r (far m u d) a b c d)
 
--- Such a circle exists, with m twice the triangle's area, which is not 0 unless the three are on a line.
+-- Such a circle exists, with m twice the cross product, nonzero for a nonflat triangle.
 abbrev pub centre : (a b c : Point) → Point
 centre a b c = record {
   x =

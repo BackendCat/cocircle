@@ -12,3 +12,4 @@ pub mod Boundary
 pub mod Bounds
 pub mod Disc
 pub mod Collinear
+pub mod Rotation
