@@ -4,6 +4,7 @@
 
 Use `circle_side` to test a point in either winding. It reports `NoCircle` when the first three points are collinear or repeated. The signed predicate stays available.
 Use `Point` and `Sign` as ordered or hashed keys.
+Use `parse_fixed` to read decimal coordinates at an exact scale without rounding.
 
 ## 0.1.0
 

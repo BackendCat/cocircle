@@ -100,7 +100,7 @@ project, [paste this block](docs/api.md#start-a-project), which writes all six f
 
 ## Library
 
-`Point { x: i64, y: i64 }` and `Sign::{Negative, Zero, Positive}` are the only types.
+`Point { x: i64, y: i64 }`, `Sign::{Negative, Zero, Positive}` and `CircleSide::{Inside, On, Outside, NoCircle}` are the public types.
 
 | Call | Answer |
 |---|---|

@@ -54,7 +54,7 @@ against a checkout of cocircle, use `local_path_override` for it too.
 
 ## Points and calls
 
-`use cocircle::{Point, Sign, CircleSide, circle_side, orientation, in_circle, on_segment, segments_meet, in_triangle};`
+`use cocircle::{Point, Sign, CircleSide, circle_side, orientation, in_circle, on_segment, segments_meet, in_triangle, parse_fixed};`
 
 All arguments are `Point { x: i64, y: i64 }`, passed by value. All three public types
 implement `Copy` and equality. `Point` and `Sign` also implement `Ord` and `Hash`.

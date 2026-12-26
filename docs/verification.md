@@ -2,7 +2,7 @@
 
 ## What the build checks
 
-[The five contracts](../src/lib.rt) and [the region tests](../src/regions.rt)
+[The determinant and circle contracts](../src/lib.rt) and [the region tests](../src/regions.rt)
 link the executable code to [integer and rational definitions](../specs/Lib.antt).
 The library is total and [allows no effects](../specs/Allows.antt).
 No target switches off proofs. No extra axioms are listed.
