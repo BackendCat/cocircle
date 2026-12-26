@@ -103,14 +103,18 @@ answers the geometric question in both directions.
 
 ## Speed
 
-Median nanoseconds per call on an AMD EPYC 9575F. The shared
-queries use the same `i32` points, exact in all three representations.
+Median nanoseconds per call on a shared AMD EPYC 9575F. All three
+libraries take the same signed `i32` coordinates here. cocircle checks
+the range at run time and accepts the full `i64` grid.
 
 | Query | cocircle | rattle-ds | Rust robust |
 |---|---:|---:|---:|
-| Random turn | 19.2 | 1.6 | 7.7 |
-| Random circle | 52.2 | - | 10.7 |
-| Circle through square corners, exact tie | 45.2 | - | 364.7 |
+| Random turn | 3.90 | 2.27 | 8.26 |
+| Random circle | 9.49 | - | 12.02 |
+| Circle through square corners, exact tie | 9.70 | - | 580.73 |
+| Random point on segment query | 3.61 | 2.27 | - |
+| Random segment meeting | 19.30 | 14.96 | - |
+| Random point in triangle query | 15.38 | - | - |
 
 Run `tools/compare.sh` with Rust installed. [Inputs, method and full grid](docs/verification.md#speed).
 

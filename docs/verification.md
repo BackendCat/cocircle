@@ -92,38 +92,68 @@ Run `tools/compare.sh` after setup with Python 3.10 or newer and `rustc`.
 It downloads and checks the two archives, then builds in `.scratch/speed`.
 The benchmark is separate from CI.
 
-Median nanoseconds per call on one logical CPU of a shared AMD EPYC
-9575F on Linux. Each of 15 timed batches per entry processes 65,536
-queries after one warm-up batch. The programs take turns. The common
+Times are nanoseconds per call on one logical CPU of a shared AMD EPYC
+9575F on Linux. We took the median of three complete runs on CPU 34.
+Each run reports the median of 15 batches of 65,536 queries per entry
+after one warm-up batch. The programs take turns. The common
 [loop](../tests/speed/timing.rs) reads points in memory and writes one
 answer byte per call. Generation, coordinate conversion, parsing,
 allocation and printing are outside the timer. The [driver](../tests/speed/run.py)
-compares every answer byte before reporting times.
+compares every answer byte across programs and repetitions.
+Shared load affects wall time. Random turn medians ranged from 3.73
+to 3.90 ns and random circle medians from 9.22 to 9.55 ns.
 
-| Same i32 inputs | cocircle | rattle-ds | robust |
-|---|---:|---:|---:|
-| Random orientation | 19.16 | 1.59 | 7.65 |
-| Orientation with determinant +1 or -1 | 13.72 | 1.74 | 7.15 |
-| Random in-circle | 52.17 | - | 10.74 |
-| In-circle on a square | 45.21 | - | 364.71 |
-| Random point on segment query | 17.32 | 1.53 | - |
-| Random segment meeting | 68.60 | 11.43 | - |
+For the before column we included the original speed binary from
+`5032d93` in each run. To repeat that comparison, run
+`tools/compare.sh` in a checkout of that revision first. Set
+`COCIRCLE_BASELINE` to the absolute path of its
+`.scratch/speed/bazel-bin/speed` when running the current script.
+
+| Same i32 inputs | Before | cocircle | rattle-ds | robust |
+|---|---:|---:|---:|---:|
+| Random orientation | 25.50 | 3.90 | 2.27 | 8.26 |
+| Orientation with determinant +1 or -1 | 15.51 | 3.82 | 2.22 | 8.20 |
+| Random in-circle | 78.59 | 9.49 | - | 12.02 |
+| In-circle on a square | 69.99 | 9.70 | - | 580.73 |
+| Random point on segment query | 24.84 | 3.61 | 2.27 | - |
+| Random segment meeting | 107.26 | 19.30 | 14.96 | - |
+| Random point in triangle query | 71.94 | 15.38 | - | - |
 
 Both Rattle libraries use O3 and whole-program optimization.
 [rattle-ds at f5f0422](https://github.com/omnet-systems/rattle-ds/blob/f5f0422cb915a46e91675037a998d97e7ae4d863/src/orientation.rt)
 uses pairs of `i32` and products in `i128`. Its own module selection
 script extracts the orientation module and its proof dependencies.
 [Rust robust 1.2.0](https://docs.rs/robust/1.2.0/robust/) uses adaptive
-floating-point predicates, compiled with rustc 1.98.0, `-O` and link-time
-optimization. All shared inputs convert exactly to `f64`. A dash means
+floating-point predicates, compiled with rustc 1.93.0, `-O` and link-time
+optimization. The shared `i32` inputs convert exactly to `f64`. A dash means
 there was no matching call in the comparison.
 
-The random coordinates are uniform over the input type. Unit turns
-subtract products above `2^60`. The square cases rotate a point by
-quarter turns around the origin, so every query is a tie. These mixes
-exercise different paths and do not predict the cost of a mesh update.
+The random coordinates are uniform over the input type. The mixed
+batch shuffles 32,768 random `i32` rows with 32,768 random `i64` rows
+outside that range. Only cocircle ran on these inputs. A row holds
+four points and takes 64 bytes in cocircle and 32 in rattle-ds.
 
-For uniform full-width `i64` inputs, only cocircle ran. Orientation
-took 20.22 ns, in-circle 68.25, point on segment 20.76, segment
-meeting 81.84 and point in triangle 53.66. Arbitrary `i64` inputs
-cannot be narrowed to either other representation without loss.
+| Random query | i64 before | i64 now | Mixed before | Mixed now |
+|---|---:|---:|---:|---:|
+| Orientation | 27.33 | 14.05 | 28.87 | 12.18 |
+| In-circle | 108.57 | 50.70 | 98.29 | 32.42 |
+| Point on segment | 28.64 | 15.16 | 29.38 | 12.85 |
+| Segment meeting | 126.94 | 69.99 | 118.01 | 46.55 |
+| Point in triangle | 77.37 | 40.43 | 78.12 | 31.86 |
+
+Unit turns subtract products above `2^60`. Square cases rotate a point
+by quarter turns around the origin. Flat cases use the four collinear
+points `2p, -p, 0, p`. The two segments overlap and the last point
+lies inside the flat triangle. These are exact boundary cases.
+
+| Boundary query | i32 before | i32 now | i64 before | i64 now |
+|---|---:|---:|---:|---:|
+| Flat orientation | 19.39 | 3.91 | 22.56 | 10.55 |
+| In-circle on a square | 69.99 | 9.70 | 94.84 | 42.90 |
+| Point on segment | 20.94 | 6.57 | 24.78 | 15.46 |
+| Segment meeting | 68.87 | 16.31 | 94.09 | 57.80 |
+| Point in triangle | 58.75 | 16.09 | 77.79 | 46.59 |
+
+The range test uses coordinates. A small shape translated far from
+the origin can take the wide path. These batches do not predict the
+cost of a mesh update.
