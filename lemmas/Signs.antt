@@ -144,3 +144,25 @@ incircle-repeat a b c =
     let second = incircle-cycle b a a c ∙ incircle-cycle a b a c ∙ third in
     (second, third, last, incircle-cycle a b a c ∙ third, incircle-swap a b c a ∙ ap reversed last,
       incircle-cycle a b c a ∙ last)
+
+-- Exchange each possible pair, in order AB, AC, BC.
+pub turn-swaps : (a b c : Point) →
+    let s = reversed (turn a b c) in
+    (turn b a c ≡ s) × (turn c b a ≡ s) × (turn a c b ≡ s)
+turn-swaps a b c =
+    let ab = turn-swap a b c in
+    let bc = turn-cycle b a c ∙ ab in
+    (ab, turn-cycle a c b ∙ bc, bc)
+
+-- Exchange AB, AC, BC, then AD, BD, CD. The query may trade places with any corner.
+pub incircle-swaps : (a b c d : Point) →
+    let s = reversed (incircle a b c d) in
+    (incircle b a c d ≡ s) × (incircle c b a d ≡ s) × (incircle a c b d ≡ s)
+    × (incircle d b c a ≡ s) × (incircle a d c b ≡ s) × (incircle a b d c ≡ s)
+incircle-swaps a b c d =
+    let ab = incircle-swap a b c d in
+    let bc = incircle-cycle b a c d ∙ ab in
+    let ad = incircle-cycle c d b a ∙ incircle-cycle b c d a ∙ incircle-next a b c d in
+    let bd = incircle-cycle c a d b ∙ incircle-cycle d c a b ∙ incircle-swap c d a b
+          ∙ ap reversed (incircle-across a b c d) in
+    (ab, incircle-cycle a c b d ∙ bc, bc, ad, bd, incircle-swap-last a b c d)
