@@ -72,7 +72,7 @@ tools/check-all.sh
 ```
 
 The first build also proves Rattle's standard library. Allow several
-minutes. The last command includes 30 planted bugs. For just the
+minutes. The last command includes 33 planted bugs. For just the
 library use `bazel build //:cocircle`. [Use cocircle from your project](docs/api.md) or
 [build Rattle from source](docs/verification.md#tools).
 

@@ -8,6 +8,17 @@ The library is total and [allows no effects](../specs/Allows.antt).
 No target switches off proofs. No extra axioms are listed.
 [Guarantees](guarantees.md) maps each claim to a contract or theorem.
 
+- [Map](../src/map.rt) adds a bias of `2^31` modulo `2^64` to each
+  coordinate. If their bitwise OR is below `2^32`, all inputs fit in
+  signed `i32`. Turns compare two exact products. For circles, replace
+  the column of squared lengths by `(x*(x+1) + y*(y+1)) / 2`. Adding
+  the x and y columns leaves the determinant unchanged. Each product
+  is even, so the division is exact and preserves the sign. Each
+  height is below `2^62` and each two-point minor fits in `i64`.
+  Compare two sums of three terms of magnitude at most `2^125`
+  without subtracting them. [Map proofs](../proofs/Map.antt) relate
+  the expansion to the original determinant. All three region tests
+  use the same turn.
 - [Digits](../src/digits.rt) splits products into signed digits in base
   `2^43`. Five places hold the sum of three products of three-digit
   numbers. `settle` may decide a sign early only if the remaining
@@ -52,11 +63,14 @@ exit status. See `.scratch/check-all/STEP.log` for details.
 | rules | Tracked BUILD.bazel files contain no proof exemptions or axiom lists. |
 | proved | Build the library, both examples and the [caller](../tests/app). Run `bazel test //:cocircle_test`, run the caller and compare both examples with their expected output. |
 | differential | [Python](../tests/differential/run.py) checks all five compiled answers using unbounded integers, determinant minors and rational fractions. |
-| refused | Build a clean copy, then require each of the 30 patches to fail at the [expected diagnostic](../tests/refused/expected.txt). |
+| refused | Build a clean copy, then require each of the 33 patches to fail at the [expected diagnostic](../tests/refused/expected.txt). |
 
 The differential test checks one flat extension, every ordered quadruple
-from each of two nine-point grids and 100,000 seeded cases. The grids
-use coordinates 0, 1, 2 and the minimum, zero, maximum of `i64`.
+from three nine-point grids, 16 changes near the fast path limits
+and 100,000 seeded cases. That gives 119,700 quadruples. The first
+grid uses 0, 1, 2. The other two use the minimum, zero and maximum
+of `i32` and `i64` respectively. Each change moves one coordinate
+of an `i32` square one step inside or outside the grid.
 Generated cases include perturbed lines and squares. The proof checker
 does not establish that the Python model or printed text is right.
 
