@@ -70,7 +70,7 @@ and checks its SHA-256. The last line proves and runs the example.
 
 ```sh
 git clone https://github.com/BackendCat/cocircle.git &&
-  cd cocircle &&
+  cd ./cocircle &&
   tools/setup.sh &&
   bazel run //examples/circle
 ```
