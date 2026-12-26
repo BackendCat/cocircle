@@ -65,7 +65,7 @@ See [a caller that uses the proofs](../tests/app/proofs/Lib.antt).
 | Promise | Held by | Where |
 |---|---|---|
 | The first example prints inside for the clockwise query, on for the square and no unique circle for the flat triple. | tests | [position and main](../examples/circle/src/main.rt), [step_proved](../tools/check-all.sh) |
-| All five compiled answers agree with a separate model for the two small grids, a flat extension and 100,000 seeded cases. | tests | [expected, quadruples and main](../tests/differential/run.py) |
+| All five compiled answers agree with a separate model for three grids, 16 changes near the i32 limits, a flat extension and 100,000 seeded cases. | tests | [expected, quadruples and main](../tests/differential/run.py) |
 
 ## What we rely on
 

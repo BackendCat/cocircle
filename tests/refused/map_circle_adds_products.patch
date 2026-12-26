@@ -1,0 +1,9 @@
+--- a/src/map.rt
++++ b/src/map.rt
+@@ -75,5 +75,5 @@
+     ensures small { specs.Small (2 ^ 125) result }
+ {
+-    let area = a.x * b.y - a.y * b.x;
++    let area = a.x * b.y + a.y * b.x;
+     area as i128 * delta as i128
+ }

@@ -9,7 +9,12 @@ product_multiplies_signed | `digits-product` has goals
 product_drops_the_sign | `digits-product` has goals
 settle_decides_too_early | `digits-settle` has goals
 sign_of_takes_zero_for_positive | `digits-sign_of` has goals
-orientation_swaps_two_digits | `orientation` has goals
+orientation_swaps_two_digits | `wide_turn` has goals
+
+# i32 fast path
+map_misses_y | `map-extent` has goals
+map_turn_uses_wrong_axis | `map-turn` has goals
+map_circle_adds_products | `map-term` has goals
 
 # in_circle
 in_circle_swaps_two_corners | `in_circle` has goals

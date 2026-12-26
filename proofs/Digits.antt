@@ -2,9 +2,10 @@
 
 from RattleGenerated.Prelude use ThisTarget
 mod Digits ⦃this_target : ThisTarget⦄ where
-from Prim.Native.Nat use ◌^◌
+from native.Bits use bit_and-zero, bit_and_run
+from Prim.Native.Nat use ◌^◌, ◌-◌
 from Rattle.cocircle.crate.needs use
-    digits-difference-returns-goal, digits-sign_of-returns-in-Err-2-goal,
+    digits-digit-returns-goal, digits-difference-returns-goal, digits-sign_of-returns-in-Err-2-goal,
     digits-sign_of-returns-in-Err-3-goal, digits-sign_of-returns-in-Err-4-goal,
     digits-sign_of-returns-in-Err-goal, digits-sum-returns-goal, digits-sum_of_three-returns-goal,
     digits-times-returns-goal
@@ -77,3 +78,8 @@ digits-sign_of-returns-in-Err-4 known =
         ← (known.settle-2.ensures.open _ known.in-Ok-settle.is).0,
         ← (known.settle-3.ensures.open _ known.in-Ok-settle-2.is).0)
       (decided-1 _ _ _ small0 (known.settle-4.ensures.decided _ known.in-Err-settle-3.is))
+
+pub digits-digit-returns {𝓁} : digits-digit-returns-goal {𝓁}
+digits-digit-returns known =
+    let n = known.args.n in
+    grind_qf (bit_and_run n (2 ^ 43 - 1), bit_and-zero n)

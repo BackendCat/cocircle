@@ -1,7 +1,7 @@
 -- What the private functions say of each other. No public promise names these.
 
 from Prim.Native.Nat use ℕ, ◌^◌
-from Rattle.cocircle.types use digits-Digits as Digits, digits-Places as Places
+from Rattle.cocircle.types use Point, digits-Digits as Digits, digits-Places as Places
 from RattleIntegers.Integer use pos, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌-ℤ◌, ◌<ℤ◌, ◌≤ℤ◌
 from std.Logic use ◌⊎◌
 
@@ -30,3 +30,15 @@ Between n a b = (a ≤ℤ n × n ≤ℤ b) ⊎ (b ≤ℤ n × n ≤ℤ a)
 
 abbrev pub Opposite : (i j : ℤ) → Type 0
 Opposite i j = (i <ℤ pos 0 × pos 0 <ℤ j) ⊎ (j <ℤ pos 0 × pos 0 <ℤ i)
+
+abbrev pub MapCoordinate : ℤ → Type 0
+MapCoordinate x = (pos 0 -ℤ pos (2 ^ 31) ≤ℤ x) × (x <ℤ pos (2 ^ 31))
+
+abbrev pub MapPoint : Point → Type 0
+MapPoint p = MapCoordinate p.x × MapCoordinate p.y
+
+abbrev pub lift : Point → ℤ
+lift p = p.x *ℤ (p.x +ℤ pos 1) +ℤ p.y *ℤ (p.y +ℤ pos 1)
+
+abbrev pub minor : Point → Point → ℤ
+minor a b = a.x *ℤ b.y -ℤ a.y *ℤ b.x

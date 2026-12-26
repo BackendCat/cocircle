@@ -1,11 +1,9 @@
 --- a/src/lib.rt
 +++ b/src/lib.rt
-@@ -49,7 +49,7 @@ pub fn in_circle(a: Point, b: Point, c: Point, d: Point) -> Sign
- {
+@@ -70,5 +70,5 @@
      sign_of(sum_of_three(
          times(square_distance(d, a), cross(d, b, c)),
 -        times(square_distance(d, b), cross(d, c, a)),
 +        times(square_distance(d, b), cross(d, a, c)),
          times(square_distance(d, c), cross(d, a, b)),
      ))
- }

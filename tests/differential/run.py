@@ -105,6 +105,19 @@ def quadruples(count):
     yield from itertools.product(small, repeat=4)
     extreme = list(itertools.product([LEAST, 0, MOST], repeat=2))
     yield from itertools.product(extreme, repeat=4)
+    lo, hi = -(2**31), 2**31 - 1
+    boundary = list(itertools.product([lo, 0, hi], repeat=2))
+    yield from itertools.product(boundary, repeat=4)
+
+    # Change a single coordinate at a time, including the last one tested.
+    square = [lo, lo, hi, lo, hi, hi, lo, hi]
+    for index, n in enumerate(square):
+        direction = -1 if n == lo else 1
+        for offset in (-1, 1):
+            row = square.copy()
+            row[index] = n + direction * offset
+            yield tuple(zip(row[::2], row[1::2]))
+
     kinds = [lambda: [any_point() for _ in range(4)], near_a_line, near_a_circle]
     for index in range(count):
         yield kinds[index % 3]()
