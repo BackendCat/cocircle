@@ -57,7 +57,7 @@ against a checkout of cocircle, use `local_path_override` for it too.
 `use cocircle::{Point, Sign, orientation, in_circle, on_segment, segments_meet, in_triangle};`
 
 All arguments are `Point { x: i64, y: i64 }`, passed by value. Both types
-implement `Copy` and equality. There are no preconditions or error values.
+implement `Copy` and equality, but not `Debug`, `Ord` or `Hash`. There are no preconditions or error values.
 
 The query point comes first in `on_segment` and `in_triangle` and last in
 `in_circle`. All arguments have one type, so the compiler accepts a mix-up.
