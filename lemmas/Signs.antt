@@ -82,7 +82,7 @@ product-sign (pos (suc m)) (negsuc n) = ap (λ k. sign (negative k)) (nonzero-pr
 product-sign (negsuc m) (pos (suc n)) = ap (λ k. sign (negative k)) (nonzero-product m n)
 product-sign (negsuc m) (negsuc n) = ap (λ k. sign (pos k)) (nonzero-product m n)
 
-square-sign : (m : ℤ) → m ≢ pos 0 → sign (m *ℤ m) ≡ Positive
+pub square-sign : (m : ℤ) → m ≢ pos 0 → sign (m *ℤ m) ≡ Positive
 square-sign (pos zero) nz = absurd (nz refl)
 square-sign (pos (suc n)) _ = product-sign (pos (suc n)) (pos (suc n))
 square-sign (negsuc n) _ = product-sign (negsuc n) (negsuc n)
