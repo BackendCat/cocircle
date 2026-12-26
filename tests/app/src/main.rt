@@ -3,7 +3,7 @@
 #![targets("x86_64-linux")]
 #![total]
 
-use cocircle::{in_circle, in_triangle, on_segment, orientation, segments_meet, Point, Sign};
+use cocircle::{circle_side, CircleSide, in_circle, in_triangle, on_segment, orientation, segments_meet, Point, Sign};
 
 fn main() -> u8
     ensures { result ≡ 0 }
@@ -18,8 +18,8 @@ fn corners_are_on_a_circle() -> bool
 {
     let (a, b) = (Point { x: i64::MIN, y: i64::MIN }, Point { x: i64::MAX, y: i64::MIN });
     let (c, d) = (Point { x: i64::MAX, y: i64::MAX }, Point { x: i64::MIN, y: i64::MAX });
-    match (orientation(a, b, c), in_circle(a, b, c, d)) {
-        (Sign::Positive, Sign::Zero) => true,
+    match (orientation(a, b, c), in_circle(a, b, c, d), circle_side(a, b, c, d)) {
+        (Sign::Positive, Sign::Zero, CircleSide::On) => true,
         _ => false,
     }
 }

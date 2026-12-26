@@ -20,7 +20,7 @@ Which side of the circle through three corners is a point on? Floating
 numbers round large coordinates, so a point on the circle can come out
 inside. These answers are exact.
 
-Check the turn first. Three points on a line can give a positive
+`circle_side` checks the turn first. Three points on a line can give a positive
 `in_circle` sign even though they do not determine a circle.
 
 ```rust

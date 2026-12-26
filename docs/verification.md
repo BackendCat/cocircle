@@ -63,7 +63,7 @@ exit status. See `.scratch/check-all/STEP.log` for details.
 | rules | Tracked BUILD.bazel files contain no proof exemptions or axiom lists. |
 | proved | Build the library, both examples and the [caller](../tests/app). Run `bazel test //:cocircle_test`, run the caller and compare both examples with their expected output. |
 | differential | [Python](../tests/differential/run.py) checks all five compiled answers using unbounded integers, determinant minors and rational fractions. |
-| refused | Build a clean copy, then require each of the 33 patches to fail at the [expected diagnostic](../tests/refused/expected.txt). |
+| refused | Build a clean copy, then require each of the 36 patches to fail at the [expected diagnostic](../tests/refused/expected.txt). |
 
 The differential test checks one flat extension, every ordered quadruple
 from three nine-point grids, 16 changes near the fast path limits
