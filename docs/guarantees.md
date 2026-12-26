@@ -92,3 +92,10 @@ In addition to the geometric predicates above, the library offers
 - **Intersection coordinates or a circle centre as output.** Use rational constructions if you need the points themselves.
 - **Checked translation or rotation of coordinates.** Widen before moving or rotating points. For example, negating `i64::MIN` takes the result out of range. Check the result before narrowing.
 - **A time or stack bound.** Measure both on the target before setting a budget.
+
+## Using another release
+
+The [caller](first-use.md) pins v0.2.0. Within 0.x, public types, error cases
+and proof imports may change between minor releases. Rebuild the caller
+and its proofs before upgrading. Check any file compatibility promises
+separately.

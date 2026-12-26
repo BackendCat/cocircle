@@ -4,6 +4,11 @@ Six exact plane geometry tests for CAD drawings, maps and meshes on a
 whole-number grid. Each coordinate can be any signed 64-bit integer.
 `parse_fixed` reads decimal coordinates on that grid without rounding.
 
+Use the Rattle library with `bazel_dep(name = "cocircle")` and the
+[overrides and caller](docs/first-use.md). Use `segments_meet(p, p, a, b)` for a stationary vehicle.
+In that project, `bazel build //:check && "$PWD/bazel-bin/check"` prints `occupied crossing`.
+Check [what can change](docs/guarantees.md#using-another-release) before updating.
+
 [![proved build](https://github.com/BackendCat/cocircle/actions/workflows/proved.yml/badge.svg)](https://github.com/BackendCat/cocircle/actions/workflows/proved.yml)
 [![Rattle at commit 3237c14](https://img.shields.io/badge/Rattle-3237c14-5cc8b8)](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56)
 [![platform: x86-64 Linux](https://img.shields.io/badge/platform-x86--64%20Linux-e9a93c)](#limits)
@@ -61,7 +66,7 @@ no unique circle
 
 On x86-64-v3 Linux, install [Bazelisk](https://bazel.build/install/bazelisk)
 as `bazel`, GCC, Git, Python 3, curl, tar and zstd. `tools/setup.sh`
-fetches the [unofficial Rattle build](https://github.com/BackendCat/rattle-prebuilt)
+fetches the [unofficial Rattle build](https://github.com/BackendCat/rattle-prebuilt/releases/download/rattle-3237c1496/rattle-3237c1496-linux-x86_64.tar.zst)
 and checks its SHA-256. The last line proves and runs the example.
 
 ```sh
