@@ -94,8 +94,16 @@ separately. No predicate checks mesh connectivity or constraints.
 
 ## Bring decimals onto the grid
 
-Parse in a common unit that preserves each value exactly
-and check the scaled integers fit. For instance 1.25 and 1.26 become
+Use `cocircle::parse_fixed(text: &[u8], places: usize) -> Option<i64>`.
+Choose one value of `places` for all points and both axes. Use ASCII
+digits with an optional leading minus. Write at least one digit before
+the point. For zero places omit the point. Otherwise include the point
+and exactly that many digits after it. Leading zeros and negative zero
+are allowed. Spaces, a plus sign and exponents are refused.
+
+`parse_fixed(b"-1.25", 2)` gives `Some(-125)`. With 1 or 3 places it
+gives `None`. So does a value outside the signed 64-bit grid. No
+rounding takes place. For instance 1.25 and 1.26 become
 125 and 126 in hundredths. The grid is large: in nanometres it reaches
 9.2 million kilometres each way. One scale per axis can turn circles into
 ellipses. Avoid passing through floating point when reading large integers.

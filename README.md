@@ -2,6 +2,7 @@
 
 Five exact plane geometry tests for CAD drawings, maps and meshes on a
 whole-number grid. Each coordinate can be any signed 64-bit integer.
+`parse_fixed` reads decimal coordinates on that grid without rounding.
 
 [![proved build](https://github.com/BackendCat/cocircle/actions/workflows/proved.yml/badge.svg)](https://github.com/BackendCat/cocircle/actions/workflows/proved.yml)
 [![Rattle at commit 3237c14](https://img.shields.io/badge/Rattle-3237c14-5cc8b8)](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56)
@@ -147,8 +148,8 @@ Run `tools/compare.sh` with Rust installed. [Inputs, method and full grid](docs/
 
 ## Limits
 
-- Rounding decimals onto the grid can move a point across an edge, so check
-  the conversion yourself. [How to scale](docs/api.md#bring-decimals-onto-the-grid).
+- Rounding decimals onto the grid can move a point across an edge, so use
+  one common scale with `parse_fixed`. [How to scale](docs/api.md#bring-decimals-onto-the-grid).
 - Screen coordinates with y down reverse left and right.
 - No intersection coordinates, tolerance, triangulation or tie rule.
   On an exact tie, keeping the current diagonal avoids flipping back.

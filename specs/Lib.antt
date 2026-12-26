@@ -6,6 +6,8 @@ from RattleIntegers.Integer use negsuc, pos, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌-�
 from std.Path use refl, ◌≡◌
 -- What each function may do besides computing: also to be read and trusted.
 pub mod Allows
+pub mod Decimal
+pub from Decimal use fixed, scan
 -- What the private functions say of each other.
 pub mod Internal
 pub from Internal use Between, Opposite, Small, SmallDigits, SmallPlaces, five, number, whole

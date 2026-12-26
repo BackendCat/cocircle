@@ -4,6 +4,7 @@
 #![targets("x86_64-linux")]
 #![total]
 
+mod decimal;
 mod digits;
 mod map;
 mod regions;
@@ -13,6 +14,7 @@ mod tests;
 
 use digits::{difference, product, sign_of, sum, sum_of_three, times, Digits, Places};
 
+pub use decimal::parse_fixed;
 pub use regions::{in_triangle, on_segment, segments_meet};
 
 /// A point with whole coordinates. Any values will do.

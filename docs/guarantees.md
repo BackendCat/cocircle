@@ -14,6 +14,18 @@ The [definitions](../specs/Lib.antt) use unbounded integers.
 In those theorems `turn` and `incircle` stand for the two returned signs.
 See [a caller that uses the proofs](../tests/app/proofs/Lib.antt).
 
+## From decimal text to a sign
+
+In addition to the geometric predicates above, the library offers
+`parse_fixed`. It is total and returns `None` for invalid input.
+
+| Step | Check |
+|---|---|
+| Pick one scale for all axes and points | Trust the caller. Mixing units changes circles. |
+| Bytes to grid units | Proved by `parse_fixed` and [fixed](../specs/Decimal.antt). The exact spelling and range are checked in both directions. Boundary cases are tested. |
+| Units to points | Trust the caller to check `Some` and keep the coordinates in order. |
+| Points to signs or Boolean answers | Proved against unbounded integer arithmetic as below. |
+
 ## Promises
 
 ### Use the full grid
