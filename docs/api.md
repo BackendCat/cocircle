@@ -56,7 +56,8 @@ against a checkout of cocircle, use `local_path_override` for it too.
 
 `use cocircle::{Point, Sign, CircleSide, circle_side, orientation, in_circle, on_segment, segments_meet, in_triangle, parse_fixed};`
 
-All arguments are `Point { x: i64, y: i64 }`, passed by value. All three public types
+The six geometry predicates take `Point { x: i64, y: i64 }` by value.
+For the separate text reader, see [decimal coordinates](#bring-decimals-onto-the-grid). All three public types
 implement `Copy` and equality. `Point` and `Sign` also implement `Ord` and `Hash`.
 Points sort by x, then y. Signs sort from negative to positive.
 None implements `Debug`. There are no preconditions or error values.
