@@ -35,9 +35,9 @@ apply_patch() (
 
 proved_build() {
   if [ "${RATTLE_WORKSPACE:-}" ]; then
-    cd "$RATTLE_WORKSPACE" && ${BAZEL:-bazel} build --override_module=cocircle="$copy" @cocircle//:cocircle
+    cd "$RATTLE_WORKSPACE" && "${BAZEL:-bazel}" build --override_module=cocircle="$copy" @cocircle//:cocircle
   else
-    cd "$copy" && ${BAZEL:-bazel} build //:cocircle
+    cd "$copy" && "${BAZEL:-bazel}" build //:cocircle
   fi
 }
 
@@ -54,6 +54,11 @@ check() { # check NAME PLACE
   grep -qE "$2" "$log" || { echo "FAIL $1: refused, but not at $2"; return 1; }
   echo "ok   $1: refused at $2"
 }
+
+if ! (proved_build) >"$repo/.scratch/baseline.log" 2>&1; then
+  echo "Unmodified copy failed. See .scratch/baseline.log"
+  exit 1
+fi
 
 failed=0
 while IFS="|" read -r name place; do

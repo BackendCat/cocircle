@@ -9,10 +9,10 @@
 # Each step's output is kept in .scratch/check-all/STEP.log.
 set -uo pipefail
 
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 repo=$PWD
 logs=$repo/.scratch/check-all
-mkdir -p "$logs"
+mkdir -p "$logs" || exit 1
 export BAZEL=${BAZEL:-bazel}
 
 if [ "${RATTLE_WORKSPACE:-}" ]; then
@@ -21,6 +21,7 @@ else
   home=$repo; label=; out=.
 fi
 
+# The loop below calls step_NAME for each requested step.
 step_docs() { python3 tools/check-readme.py; }
 
 step_rules() {
@@ -31,10 +32,10 @@ step_rules() {
 
 step_proved() {
   cd "$home" || return 1
-  $BAZEL build $label//:cocircle $label//tests/app $label//examples/... || return 1
-  $BAZEL test $label//:cocircle_test --test_output=all || return 1
+  "$BAZEL" build "$label"//:cocircle "$label"//tests/app "$label"//examples/... || return 1
+  "$BAZEL" test "$label"//:cocircle_test --test_output=all || return 1
   local bin name
-  bin=$($BAZEL info bazel-bin)/$out || return 1
+  bin=$("$BAZEL" info bazel-bin)/$out || return 1
   "$bin/tests/app/app" || { echo "the test program exited with $?"; return 1; }
   for name in circle hello; do
     "$bin/examples/$name/$name" | cmp - "$repo/examples/$name/expected.txt" || return 1
@@ -43,8 +44,8 @@ step_proved() {
 
 step_differential() {
   cd "$home" || return 1
-  $BAZEL build $label//tests/differential:answers || return 1
-  python3 "$repo/tests/differential/run.py" "$($BAZEL info bazel-bin)/$out/tests/differential/answers"
+  "$BAZEL" build "$label"//tests/differential:answers || return 1
+  python3 "$repo/tests/differential/run.py" "$("$BAZEL" info bazel-bin)/$out/tests/differential/answers"
 }
 
 step_refused() { tests/refused/run.sh; }
