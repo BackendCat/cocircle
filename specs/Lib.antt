@@ -3,7 +3,7 @@
 from Prim.Native.Nat use suc, zero
 from Rattle.cocircle.types use Negative, Point, Positive, Sign, Zero
 from RattleIntegers.Integer use negsuc, pos, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌-ℤ◌, ◌<ℤ◌, ◌≤ℤ◌
-from std.Path use ◌≡◌
+from std.Path use refl, ◌≡◌
 -- What each function may do besides computing: also to be read and trusted.
 pub mod Allows
 -- What the private functions say of each other.
@@ -60,3 +60,7 @@ InTriangle p a b c =
     × (pos 0 <ℤ u +ℤ v +ℤ w)
     × ((u +ℤ v +ℤ w) *ℤ p.x ≡ u *ℤ a.x +ℤ v *ℤ b.x +ℤ w *ℤ c.x)
     × ((u +ℤ v +ℤ w) *ℤ p.y ≡ u *ℤ a.y +ℤ v *ℤ b.y +ℤ w *ℤ c.y)
+
+-- Three corners of a square with side two and the centre.
+centre-sign : sign (circle (record { x = pos 0; y = pos 0 }) (record { x = pos 2; y = pos 0 }) (record { x = pos 2; y = pos 2 }) (record { x = pos 1; y = pos 1 })) ≡ Positive
+centre-sign = refl
