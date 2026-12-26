@@ -31,7 +31,6 @@ Between n a b = (a ≤ℤ n × n ≤ℤ b) ⊎ (b ≤ℤ n × n ≤ℤ a)
 abbrev pub Opposite : (i j : ℤ) → Type 0
 Opposite i j = (i <ℤ pos 0 × pos 0 <ℤ j) ⊎ (j <ℤ pos 0 × pos 0 <ℤ i)
 
-
 abbrev pub MapCoordinate : ℤ → Type 0
 MapCoordinate x = (pos 0 -ℤ pos (2 ^ 31) ≤ℤ x) × (x <ℤ pos (2 ^ 31))
 

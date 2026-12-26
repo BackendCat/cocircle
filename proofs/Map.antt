@@ -11,7 +11,7 @@ from RattleFloats.Solve.Rat use alike, atom, ring
 from RattleIntegers.Integer use negative_part, positive_part, pos, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌-ℤ◌
 from RattleIntegers.Proofs.Integer use integers
 from std.Logic use inl, inr, ◌⊎◌
-from std.Path use ap, sym, ◌∙◌, ◌≡◌
+from std.Path use ap, ◌∙◌, ◌≡◌
 
 abbrev expansion : (a b c d : Point) (i j k l : ℤ) → ℤ
 expansion a b c d i j k l =
