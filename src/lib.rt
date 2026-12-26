@@ -7,6 +7,9 @@
 mod digits;
 mod regions;
 
+#[cfg(test)]
+mod tests;
+
 use digits::{difference, product, sign_of, sum, sum_of_three, times, Digits, Places};
 
 pub use regions::{in_triangle, on_segment, segments_meet};

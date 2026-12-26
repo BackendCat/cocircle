@@ -1,0 +1,23 @@
+use super::*;
+
+#[test]
+fn clockwise_inside_is_negative() {
+    let a = Point { x: 0, y: 0 };
+    let b = Point { x: 0, y: 4 };
+    let c = Point { x: 4, y: 0 };
+
+    assert!(orientation(a, b, c) == Sign::Negative);
+    assert!(in_circle(a, b, c, Point { x: 2, y: 2 }) == Sign::Negative);
+    assert!(in_circle(a, b, c, Point { x: 4, y: 4 }) == Sign::Zero);
+    assert!(in_circle(a, b, c, Point { x: 4, y: 5 }) == Sign::Positive);
+}
+
+#[test]
+fn flat_corners_can_give_a_positive_sign() {
+    let a = Point { x: 0, y: 0 };
+    let b = Point { x: 1, y: 0 };
+    let c = Point { x: 2, y: 0 };
+
+    assert!(orientation(a, b, c) == Sign::Zero);
+    assert!(in_circle(a, b, c, Point { x: 0, y: 1 }) == Sign::Positive);
+}
