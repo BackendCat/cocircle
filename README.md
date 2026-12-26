@@ -105,6 +105,7 @@ project, [paste this block](docs/api.md#start-a-project), which writes all six f
 | Call | Answer |
 |---|---|
 | `orientation(a,b,c)` | Positive for a left turn with y up, Negative for right, Zero on a line |
+| `parse_fixed(text, places)` | Read ASCII bytes at exactly this many decimal places. Returns `None` for a bad spelling or an out-of-range result |
 | `circle_side(a,b,c,p)` | Inside, On or Outside in either winding. NoCircle for a flat or repeated triple |
 | `in_circle(a,b,c,p)` | For a nonzero turn, the same sign means inside, Zero on, the other sign outside |
 | `on_segment(p,a,b)` | On AB, including the ends |
@@ -158,3 +159,5 @@ Run `tools/compare.sh` with Rust installed. [Inputs, method and full grid](docs/
 ## License
 
 [MIT](LICENSE), with [Apache-2.0 proof code from meshR](third_party/README.md).
+
+AI agents (Claude and Codex) wrote the code, the proofs and the texts. [docs/guarantees.md](docs/guarantees.md) says what is proved, what is tested and what is trusted.

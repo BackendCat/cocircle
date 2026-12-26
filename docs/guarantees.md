@@ -1,12 +1,10 @@
 # What cocircle promises
 
-These promises cover the six functions in [the library](../src/lib.rt) and
-[its region tests](../src/regions.rt) on x86-64 Linux. They use a plane
+These promises cover six geometric predicates and a [decimal reader](../src/decimal.rt) on x86-64 Linux. They use a plane
 with x increasing to the right and y upwards.
 
 **Proof** means AnTT checked the named contract or theorem. An ordinary
-postcondition describes a result only if the call returns. All six calls
-here are total, take every input of their types and have no error result.
+postcondition describes a result only if the call returns. The six predicates are total, take every input of their types and have no error result.
 The Boolean contracts say both when the answer is true and when it is false.
 
 The [definitions](../specs/Lib.antt) use unbounded integers.
@@ -22,7 +20,7 @@ In addition to the geometric predicates above, the library offers
 | Step | Check |
 |---|---|
 | Pick one scale for all axes and points | Trust the caller. Mixing units changes circles. |
-| Bytes to grid units | Proved by `parse_fixed` and [fixed](../specs/Decimal.antt). The exact spelling and range are checked in both directions. Boundary cases are tested. |
+| Bytes to grid units | Proved by `parse_fixed` and [fixed](../specs/Decimal.antt). The result equals the specified digit scan, including rejection. This accepts leading zeros and negative zero. The integer magnitude can reach 2^63 only with a minus sign. Boundary cases are tested. |
 | Units to points | Trust the caller to check `Some` and keep the coordinates in order. |
 | Points to signs or Boolean answers | Proved against unbounded integer arithmetic as below. |
 
@@ -92,5 +90,5 @@ In addition to the geometric predicates above, the library offers
 - **A tie breaker or a triangulation.** Choose a consistent rule for cocircular points in the calling algorithm.
 - **Floating point input or a tolerance.** Use a common exact integer grid that fits, or a predicate for your input format. Rounding can move a point onto an edge.
 - **Intersection coordinates or a circle centre as output.** Use rational constructions if you need the points themselves.
-- **Checked coordinate conversion.** Widen before moving or rotating points. For example, negating `i64::MIN` takes the result out of range. Check the result before narrowing.
+- **Checked translation or rotation of coordinates.** Widen before moving or rotating points. For example, negating `i64::MIN` takes the result out of range. Check the result before narrowing.
 - **A time or stack bound.** Measure both on the target before setting a budget.
