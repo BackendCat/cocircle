@@ -9,13 +9,16 @@ whole-number grid. Each coordinate can be any signed 64-bit integer.
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](#license)
 
 Rattle is a Rust-like language that checks proofs about code. It is a
-research preview. Trying cocircle takes about 15 minutes and 10 GB of disk,
-see [Install](#install). For floating coordinates or hulls, see
+research preview. Trying cocircle takes 5 to 15 minutes and up to 17 GiB of
+disk, see [Install](#install). For floating coordinates or hulls, see
 [other libraries](#other-libraries).
 
 ## Example
 
-Which side of the circle through three corners is a point on?
+Which side of the circle through three corners is a point on? Floating
+numbers round large coordinates, so a point on the circle can come out
+inside. These answers are exact.
+
 Check the turn first. Three points on a line can give a positive
 `in_circle` sign even though they do not determine a circle.
 
@@ -64,17 +67,18 @@ no unique circle
 On x86-64-v3 Linux, install [Bazelisk](https://bazel.build/install/bazelisk)
 as `bazel`, GCC, Git, Python 3, curl, tar and zstd. `tools/setup.sh`
 fetches the [unofficial Rattle build](https://github.com/BackendCat/rattle-prebuilt)
-and checks its SHA-256. The next line proves and runs the example.
+and checks its SHA-256. The last line proves and runs the example.
 
 ```sh
-git clone https://github.com/BackendCat/cocircle.git
-cd cocircle
-tools/setup.sh
-bazel run //examples/circle
+git clone https://github.com/BackendCat/cocircle.git &&
+  cd cocircle &&
+  tools/setup.sh &&
+  bazel run //examples/circle
 ```
 
 The first build also proves Rattle's standard library. On 8 cores that
-took 11 to 14 minutes, 9 GiB of memory and 10 GB of disk. `tools/check-all.sh`
+took 11 to 14 minutes, 9 GiB of memory and 10 GB of disk. Another test took
+5 minutes, and 17 GiB with the compiler and all caches. `tools/check-all.sh`
 runs [all checks](docs/verification.md#checks), with a few dozen planted bugs.
 
 In your own project, `MODULE.bazel` names both dependencies:
