@@ -13,9 +13,9 @@ To use it in your own Rattle project, copy the [complete example](docs/first-use
 [![platform: x86-64 Linux](https://img.shields.io/badge/platform-x86--64%20Linux-e9a93c)](#limits)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](#license)
 
-Rattle is a Rust-like language that checks proofs about code. It is a
-research preview. Trying cocircle takes 5 to 15 minutes and up to 17 GiB of
-disk, see [Install](#install). For floating coordinates or hulls, see
+Rattle is a Rust-like research preview with checked proofs.
+Trials took 3 min 39 s to 14 min. One used 17 GiB including caches
+and compiler. See [Install](#install). For floating coordinates or hulls, see
 [other libraries](#other-libraries).
 
 ## Example
