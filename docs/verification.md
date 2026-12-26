@@ -63,7 +63,7 @@ exit status. See `.scratch/check-all/STEP.log` for details.
 | rules | Scan tracked BUILD.bazel lines for unproved, axioms or literal `proved = False`. Review variables and macros separately. |
 | proved | Build the library, both examples and the [caller](../tests/app). Run `bazel test //:cocircle_test`, run the caller and compare both examples with their expected output. |
 | differential | [Python](../tests/differential/run.py) checks all five compiled answers using unbounded integers, determinant minors and rational fractions. |
-| refused | Build a clean copy, then require each of the 36 patches to fail at the [expected diagnostic](../tests/refused/expected.txt). |
+| refused | Copy tracked working files into `.scratch/refused`. Move it aside after revisions. Check baseline, then [36 refusals](../tests/refused/expected.txt). |
 
 The differential test checks one flat extension, every ordered quadruple
 from three nine-point grids, 16 changes near the fast path limits
@@ -74,11 +74,10 @@ of an `i32` square one step inside or outside the grid.
 Generated cases include perturbed lines and squares. The proof checker
 does not establish that the Python model or printed text is right.
 
-To see one rejection, run `tests/refused/run.sh in_circle_swaps_two_corners`.
-Read `.scratch/refused-in_circle_swaps_two_corners.log`. The middle
-term of the determinant now has the wrong sign. Some other mutations
-break a proof by removing a field it names. A rejection alone does
-not show that the contract rules out every implementation of that bug.
+Run `tests/refused/run.sh in_circle_swaps_two_corners` and read
+.scratch/refused-in_circle_swaps_two_corners.log. A failed baseline goes to
+`.scratch/baseline.log`. This patch reverses a determinant sign. Rejection alone
+cannot exclude every implementation of the bug.
 
 [CI](../.github/workflows/proved.yml) runs docs, rules, proved and differential together.
 [Refusal tests](../.github/workflows/faults.yml) use a separate caller workspace.
