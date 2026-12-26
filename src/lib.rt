@@ -1,4 +1,4 @@
-//! Exact tests on points in the plane whose coordinates are any `i64` values. Each answer is the sign of a whole number
+//! Exact tests on points in the plane whose coordinates are any `i64` values. Each sign is that of a whole number
 //! that `specs/Lib.antt` writes out over the unbounded integers, so nothing is rounded.
 
 #![targets("x86_64-linux")]
@@ -42,7 +42,7 @@ pub fn orientation(a: Point, b: Point, c: Point) -> Sign
 }
 
 /// For `a`, `b` and `c` counterclockwise: `Positive` if `d` is inside the circle through them, `Zero` if it is on the
-/// circle, and `Negative` if it is outside. Clockwise reverses the sign. If the three are on one line, there is no circle,
+/// circle, and `Negative` if it is outside. Clockwise reverses the sign. If the three are on one line, there is no unique circle,
 /// and the sign says nothing about one.
 pub fn in_circle(a: Point, b: Point, c: Point, d: Point) -> Sign
     ensures { result ≡ specs.sign (specs.circle a b c d) }

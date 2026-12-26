@@ -46,7 +46,7 @@ circle-swap a b c d = int-injective _ _ (simp casts (ring (reify atom) unfold al
 pub circle-turn : (a b c d : Point) → circle b c a d ≡ circle a b c d
 circle-turn a b c d = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
 
--- Both diagonals of a quadrilateral get one answer: d against a b c is b against c d a.
+-- Exchange the query with the third corner. Together with circle-turn this gives all permutations.
 pub circle-swap-last : (a b c d : Point) → circle a b d c ≡ neg_ℤ (circle a b c d)
 circle-swap-last a b c d = int-injective _ _ (simp casts (ring (reify atom) unfold alike in tt))
 

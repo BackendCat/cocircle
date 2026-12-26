@@ -1,7 +1,7 @@
 -- Values worked out by hand first, so that a definition with a wrong sign or order is refused here.
 
 from Rattle.cocircle.specs use circle, cross, sign
-from Rattle.cocircle.types use Negative, Point
+from Rattle.cocircle.types use Negative, Point, Positive
 from RattleIntegers.Integer use negsuc, pos, ℤ
 from std.Path use refl, ◌≡◌
 
@@ -39,3 +39,10 @@ outside :
     ≡ Negative
 unfolding at
 outside = refl
+
+-- Three distinct collinear corners do not force a zero determinant.
+flat_nonzero :
+    sign (circle (at (pos 0) (pos 0)) (at (pos 1) (pos 0))
+      (at (pos 2) (pos 0)) (at (pos 0) (pos 1))) ≡ Positive
+unfolding at
+flat_nonzero = refl
