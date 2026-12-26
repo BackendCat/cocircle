@@ -12,13 +12,26 @@ set -uo pipefail
 repo=$(realpath "$(dirname "$0")/../..")
 copy=$repo/.scratch/refused
 
-fresh_copy() { # fresh_copy PATCH -- the tracked files with the patch applied
-  rm -rf "${copy:?}"
-  mkdir -p "$copy/.cache"
-  (cd "$repo" && git ls-files -z | grep -zv '^tests/refused/' | xargs -0 cp --parents -t "$copy")
-  [ -e "$repo/.cache/upstream" ] && ln -s "$(realpath "$repo/.cache/upstream")" "$copy/.cache/upstream"
-  patch --quiet --fuzz=0 -p1 -d "$copy" <"$repo/tests/refused/$1.patch"
-}
+# Keep the same Bazel workspace between runs. Only the files in src change.
+cd "$repo" || exit 1
+patches=$(awk '/^[a-z]/ {print $1}' tests/refused/expected.txt)
+diff -u <(printf '%s\n' "$patches" | sort) <(printf '%s\n' tests/refused/*.patch | sed 's|.*/||;s/\.patch$//' | sort) || exit 1
+for name in "$@"; do
+  grep -Fxq -- "$name" <<<"$patches" || { echo "Unknown patch: $name"; exit 1; }
+done
+
+mkdir -p "$copy/.cache" || exit 1
+if [ -e .cache/upstream ]; then
+  ln -sfnT "$repo/.cache/upstream" "$copy/.cache/upstream" || exit 1
+fi
+git ls-files -z BUILD.bazel MODULE.bazel .bazelversion .bazelrc .bazelignore lemmas specs proofs src |
+  xargs -0 cp --parents -t "$copy" || exit 1
+
+# Inside the copy Git would otherwise find the surrounding repository and skip the patch.
+apply_patch() (
+  cd "$copy" || exit 1
+  GIT_CEILING_DIRECTORIES="$repo/.scratch" git apply "$@"
+)
 
 proved_build() {
   if [ "${RATTLE_WORKSPACE:-}" ]; then
@@ -30,8 +43,11 @@ proved_build() {
 
 check() { # check NAME PLACE
   local log=$repo/.scratch/refused-$1.log
-  fresh_copy "$1" || { echo "FAIL $1: the patch does not apply"; return 1; }
-  if (proved_build) >"$log" 2>&1; then
+  local patch=$repo/tests/refused/$1.patch status=0
+  apply_patch "$patch" || { echo "FAIL $1: the patch does not apply"; return 1; }
+  (proved_build) >"$log" 2>&1 || status=$?
+  apply_patch -R "$patch" || exit 1
+  if [ "$status" -eq 0 ]; then
     echo "FAIL $1: the build passed"
     return 1
   fi
@@ -41,8 +57,8 @@ check() { # check NAME PLACE
 
 failed=0
 while IFS="|" read -r name place; do
-  name=$(echo $name)
+  name=${name% }
   [ $# -gt 0 ] && ! printf '%s\n' "$@" | grep -qx "$name" && continue
-  check "$name" "$(echo $place)" || failed=1
+  check "$name" "${place# }" || failed=1
 done < <(grep -vE '^(#|$)' "$repo/tests/refused/expected.txt")
 exit $failed

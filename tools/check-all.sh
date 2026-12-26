@@ -1,6 +1,6 @@
 #!/bin/bash
 # Runs every check of the repository, in order. The exit status is 0 if all of them passed.
-# Usage: tools/check-all.sh [STEP..]     steps: rules proved differential refused (default: all)
+# Usage: tools/check-all.sh [STEP..]     steps: docs rules proved differential refused (default: all)
 #
 # Environment, all optional:
 #   BAZEL             the command that runs Bazel (default: bazel)
@@ -21,19 +21,24 @@ else
   home=$repo; label=; out=.
 fi
 
-# `tests/differential` is unproved by design: it only reads and prints.
+step_docs() { python3 tools/check-readme.py; }
+
 step_rules() {
-  ! grep -rnE 'unproved|axioms|proved *= *False' --include=BUILD.bazel --exclude-dir=.cache --exclude-dir=.scratch \
-    --exclude-dir=differential .
+  local status=0
+  git grep -nE 'unproved|axioms|proved *= *False' -- '*BUILD.bazel' || status=$?
+  [ "$status" -eq 1 ]
 }
 
 step_proved() {
   cd "$home" || return 1
   $BAZEL build $label//:cocircle $label//tests/app $label//examples/... || return 1
-  local bin
-  bin=$($BAZEL info bazel-bin)/$out
+  $BAZEL test $label//:cocircle_test --test_output=all || return 1
+  local bin name
+  bin=$($BAZEL info bazel-bin)/$out || return 1
   "$bin/tests/app/app" || { echo "the test program exited with $?"; return 1; }
-  "$bin/examples/hello/hello" | cmp - "$repo/examples/hello/expected.txt"
+  for name in circle hello; do
+    "$bin/examples/$name/$name" | cmp - "$repo/examples/$name/expected.txt" || return 1
+  done
 }
 
 step_differential() {
@@ -45,7 +50,7 @@ step_differential() {
 step_refused() { tests/refused/run.sh; }
 
 failed=0
-[ $# -gt 0 ] || set -- rules proved differential refused
+[ $# -gt 0 ] || set -- docs rules proved differential refused
 for name in "$@"; do
   if ( "step_$name" ) >"$logs/$name.log" 2>&1; then
     echo "ok      $name"
