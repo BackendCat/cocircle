@@ -15,7 +15,7 @@ bazel_dep(name = "cocircle")
 git_override(
     module_name = "cocircle",
     remote = "https://github.com/BackendCat/cocircle.git",
-    tag = "v0.1.0",
+    tag = "v0.2.0",
 )
 
 bazel_dep(name = "rattle")
@@ -54,7 +54,7 @@ against a checkout of cocircle, use `local_path_override` for it too.
 
 ## Points and calls
 
-`use cocircle::{Point, Sign, orientation, in_circle, on_segment, segments_meet, in_triangle};`
+`use cocircle::{Point, Sign, CircleSide, circle_side, orientation, in_circle, on_segment, segments_meet, in_triangle};`
 
 All arguments are `Point { x: i64, y: i64 }`, passed by value. Both types
 implement `Copy` and equality, but not `Debug`, `Ord` or `Hash`. There are no preconditions or error values.
@@ -65,6 +65,7 @@ The query point comes first in `on_segment` and `in_triangle` and last in
 | Call | Contract in [the specification](../specs/Lib.antt) |
 |---|---|
 | `orientation(a,b,c) -> Sign` | Sign of twice the oriented area of ABC. A left turn is `Sign::Positive` with y up. |
+| `circle_side(a,b,c,p) -> CircleSide` | A zero turn gives `NoCircle`. Otherwise a zero determinant gives `On`, equal signs give `Inside`, different signs give `Outside`. |
 | `in_circle(a,b,c,p) -> Sign` | Sign of the determinant with rows `(x,y,x*x+y*y,1)` for A, B, C, P, in that order. The specification has it expanded around P. |
 | `on_segment(p,a,b) -> bool` | `OnSegment` means P is A plus a rational fraction of B minus A, from 0 through 1. |
 | `segments_meet(a,b,c,d) -> bool` | `SegmentsMeet` requires a common point of the two closed segments. Its coordinates may be fractions. |
@@ -78,8 +79,8 @@ points beyond the ends. Use `in_triangle` for either winding.
 
 Suppose ABC and ACD share the diagonal AC of a strictly convex
 quadrilateral ABCD. First check that the faces are adjacent and the edge
-is free to flip. For a local Delaunay decision, compare
-`in_circle(a,b,c,d)` with `orientation(a,b,c)` as in
+is free to flip. For a local Delaunay decision, use
+`circle_side(a,b,c,d)` as in
 [the example](../examples/circle/src/main.rt).
 
 - A zero turn means a collapsed face. Handle that before testing a circle.

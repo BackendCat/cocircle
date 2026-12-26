@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 - 2026-12-26
+
+Use `circle_side` to test a point in either winding. It reports `NoCircle` when the first three points are collinear or repeated. The signed predicate stays available.
+
 ## 0.1.0
 
 - First release. Exact orientation, in-circle, point on segment, segment

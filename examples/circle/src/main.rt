@@ -1,19 +1,13 @@
 #![targets("x86_64-linux")]
 
-use cocircle::{in_circle, orientation, Point, Sign};
+use cocircle::{circle_side, CircleSide, Point};
 
 fn position(a: Point, b: Point, c: Point, p: Point) -> &'static str {
-    let turn = orientation(a, b, c);
-    if turn == Sign::Zero {
-        return "no unique circle";
-    }
-    let side = in_circle(a, b, c, p);
-    if side == Sign::Zero {
-        "on"
-    } else if side == turn {
-        "inside"
-    } else {
-        "outside"
+    match circle_side(a, b, c, p) {
+        CircleSide::NoCircle => "no unique circle",
+        CircleSide::Inside => "inside",
+        CircleSide::On => "on",
+        CircleSide::Outside => "outside",
     }
 }
 

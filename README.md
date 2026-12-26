@@ -1,6 +1,6 @@
 # cocircle
 
-Five exact plane geometry tests for CAD drawings, maps and meshes on a
+Six exact plane geometry tests for CAD drawings, maps and meshes on a
 whole-number grid. Each coordinate can be any signed 64-bit integer.
 `parse_fixed` reads decimal coordinates on that grid without rounding.
 
@@ -26,20 +26,14 @@ Check the turn first. Three points on a line can give a positive
 ```rust
 #![targets("x86_64-linux")]
 
-use cocircle::{in_circle, orientation, Point, Sign};
+use cocircle::{circle_side, CircleSide, Point};
 
 fn position(a: Point, b: Point, c: Point, p: Point) -> &'static str {
-    let turn = orientation(a, b, c);
-    if turn == Sign::Zero {
-        return "no unique circle";
-    }
-    let side = in_circle(a, b, c, p);
-    if side == Sign::Zero {
-        "on"
-    } else if side == turn {
-        "inside"
-    } else {
-        "outside"
+    match circle_side(a, b, c, p) {
+        CircleSide::NoCircle => "no unique circle",
+        CircleSide::Inside => "inside",
+        CircleSide::On => "on",
+        CircleSide::Outside => "outside",
     }
 }
 
@@ -89,7 +83,7 @@ bazel_dep(name = "cocircle")
 git_override(
     module_name = "cocircle",
     remote = "https://github.com/BackendCat/cocircle.git",
-    tag = "v0.1.0",
+    tag = "v0.2.0",
 )
 
 bazel_dep(name = "rattle")
@@ -111,6 +105,7 @@ project, [paste this block](docs/api.md#start-a-project), which writes all six f
 | Call | Answer |
 |---|---|
 | `orientation(a,b,c)` | Positive for a left turn with y up, Negative for right, Zero on a line |
+| `circle_side(a,b,c,p)` | Inside, On or Outside in either winding. NoCircle for a flat or repeated triple |
 | `in_circle(a,b,c,p)` | For a nonzero turn, the same sign means inside, Zero on, the other sign outside |
 | `on_segment(p,a,b)` | On AB, including the ends |
 | `segments_meet(a,b,c,d)` | AB and CD touch, overlap or cross, even between grid points |
