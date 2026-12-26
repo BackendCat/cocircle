@@ -1,7 +1,11 @@
 """Exact 2D predicates for points with whole coordinates, in Rattle."""
 
-module(name = "cocircle")
+module(
+    name = "cocircle",
+    version = "0.1.0",
+)
 
+# Rattle 3237c1496bb7566637d2bacf51c67d8c984d4e56, installed by tools/setup.sh.
 bazel_dep(name = "rattle")
 local_path_override(
     module_name = "rattle",

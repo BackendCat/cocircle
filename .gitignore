@@ -2,3 +2,4 @@
 bazel-*
 target/
 .scratch/
+/MODULE.bazel.lock
