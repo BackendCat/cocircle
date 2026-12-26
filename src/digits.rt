@@ -28,14 +28,21 @@ pub fn product(p: i128, q: i128) -> Digits
 {
     let size = p.unsigned_abs() * q.unsigned_abs();
     let high = (size >> 86) as i64;
-    let middle = ((size >> 43) % (1 << 43)) as i64;
-    let low = (size % (1 << 43)) as i64;
+    let middle = digit(size >> 43);
+    let low = digit(size);
 
     if (p < 0) == (q < 0) {
         Digits { high, middle, low }
     } else {
         Digits { high: -high, middle: -middle, low: -low }
     }
+}
+
+// A u128 remainder can compile to a division even for a power of two.
+fn digit(n: u128) -> i64
+    ensures { result ≡ pos (n % (2 ^ 43)) }
+{
+    (n & ((1 << 43) - 1)) as i64
 }
 
 pub fn difference(m: Digits, n: Digits) -> Digits

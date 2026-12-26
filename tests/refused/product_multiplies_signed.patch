@@ -7,5 +7,5 @@
 -    let size = p.unsigned_abs() * q.unsigned_abs();
 +    let size = (p.unsigned_abs() as i128 * q.unsigned_abs() as i128) as u128;
      let high = (size >> 86) as i64;
-     let middle = ((size >> 43) % (1 << 43)) as i64;
-     let low = (size % (1 << 43)) as i64;
+     let middle = digit(size >> 43);
+     let low = digit(size);
