@@ -10,7 +10,7 @@ It stops if `probe` exists.
 mkdir probe &&
 cp cocircle/.bazelrc cocircle/.bazelversion probe/ &&
 cp -r cocircle/examples/circle/{src,proofs} probe/ &&
-cd probe &&
+cd ./probe &&
 cat > MODULE.bazel <<'MODULE' &&
 bazel_dep(name = "cocircle")
 git_override(
