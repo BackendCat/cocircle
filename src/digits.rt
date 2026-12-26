@@ -26,7 +26,8 @@ pub fn product(p: i128, q: i128) -> Digits
     ensures value { specs.number result ≡ p *ℤ q }
     ensures small { specs.SmallDigits (2 ^ 43) result }
 {
-    let size = p.unsigned_abs() * q.unsigned_abs();
+    let (x, y) = (p.unsigned_abs() as u64, q.unsigned_abs() as u64);
+    let size = x as u128 * y as u128;
     let high = (size >> 86) as i64;
     let middle = digit(size >> 43);
     let low = digit(size);
