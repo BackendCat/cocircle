@@ -8,13 +8,38 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
+# Unique tag groups protect pending runs as well as the active one.
 concurrency:
-  group: proved-${{ github.ref }}
-  cancel-in-progress: true
+  group: proved-${{ github.ref_type == 'tag' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      green: ${{ steps.previous.outputs.green }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the exact commit and workflow
+        id: previous
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/green.py
+
+  faults:
+    needs: history
+    if: github.ref_type != 'tag' && !needs.history.outputs.green
+    uses: ./.github/workflows/faults.yml
+
   proved:
+    needs: history
+    if: "!needs.history.outputs.green"
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -41,10 +66,10 @@ jobs:
           local_path_override(module_name = "cocircle", path = "$PWD")
           MODULE
 
-      - name: Prove, run the examples and tests, and check every planted bug
+      - name: Prove, run the examples and tests
         env:
           RATTLE_WORKSPACE: ${{ runner.temp }}/caller
-        run: tools/check-all.sh
+        run: tools/check-all.sh docs rules proved differential
 
       - name: Disk and memory
         if: always()
