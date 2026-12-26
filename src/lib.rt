@@ -100,3 +100,31 @@ fn distance(from: i64, to: i64) -> i128
 {
     to as i128 - from as i128
 }
+
+/// Where the fourth point lies relative to the circle through the first three.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum CircleSide {
+    NoCircle,
+    Inside,
+    On,
+    Outside,
+}
+
+/// Works in either winding. Repeated or collinear corners give `NoCircle`.
+pub fn circle_side(a: Point, b: Point, c: Point, p: Point) -> CircleSide
+    ensures { result ≡ specs.side (specs.sign (specs.cross a b c)) (specs.sign (specs.circle a b c p)) }
+{
+    match orientation(a, b, c) {
+        Sign::Zero => CircleSide::NoCircle,
+        Sign::Positive => match in_circle(a, b, c, p) {
+            Sign::Positive => CircleSide::Inside,
+            Sign::Zero => CircleSide::On,
+            Sign::Negative => CircleSide::Outside,
+        },
+        Sign::Negative => match in_circle(a, b, c, p) {
+            Sign::Negative => CircleSide::Inside,
+            Sign::Zero => CircleSide::On,
+            Sign::Positive => CircleSide::Outside,
+        },
+    }
+}

@@ -21,3 +21,23 @@ fn flat_corners_can_give_a_positive_sign() {
     assert!(orientation(a, b, c) == Sign::Zero);
     assert!(in_circle(a, b, c, Point { x: 0, y: 1 }) == Sign::Positive);
 }
+
+#[test]
+fn circle_side_in_either_order() {
+    let a = Point { x: 0, y: 0 };
+    let b = Point { x: 4, y: 0 };
+    let c = Point { x: 0, y: 4 };
+    let centre = Point { x: 2, y: 2 };
+    assert!(circle_side(a, b, c, centre) == CircleSide::Inside);
+    assert!(circle_side(a, c, b, centre) == CircleSide::Inside);
+    assert!(circle_side(c, a, b, Point { x: 4, y: 4 }) == CircleSide::On);
+    assert!(circle_side(c, b, a, c) == CircleSide::On);
+    assert!(circle_side(b, c, a, Point { x: 5, y: 4 }) == CircleSide::Outside);
+    assert!(circle_side(b, a, c, Point { x: 5, y: 4 }) == CircleSide::Outside);
+    assert!(circle_side(a, b, a, centre) == CircleSide::NoCircle);
+    assert!(circle_side(a, b, Point { x: 1, y: 0 }, c) == CircleSide::NoCircle);
+    let lo = i64::MIN;
+    let hi = i64::MAX;
+    assert!(circle_side(Point { x: lo, y: lo }, Point { x: lo, y: hi },
+        Point { x: hi, y: hi }, Point { x: hi, y: lo }) == CircleSide::On);
+}

@@ -1,7 +1,7 @@
 -- What the predicates promise, over the unbounded integers. A reader has to trust this file.
 
 from Prim.Native.Nat use suc, zero
-from Rattle.cocircle.types use Negative, Point, Positive, Sign, Zero
+from Rattle.cocircle.types use CircleSide, Inside, NoCircle, On, Outside, Negative, Point, Positive, Sign, Zero
 from RattleIntegers.Integer use negsuc, pos, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌-ℤ◌, ◌<ℤ◌, ◌≤ℤ◌
 from std.Path use refl, ◌≡◌
 -- What each function may do besides computing: also to be read and trusted.
@@ -66,3 +66,13 @@ InTriangle p a b c =
 -- Three corners of a square with side two and the centre.
 centre-sign : sign (circle (record { x = pos 0; y = pos 0 }) (record { x = pos 2; y = pos 0 }) (record { x = pos 2; y = pos 2 }) (record { x = pos 1; y = pos 1 })) ≡ Positive
 centre-sign = refl
+
+-- A zero turn takes precedence even when the determinant is nonzero.
+abbrev pub side : Sign → Sign → CircleSide
+side Zero _ = NoCircle
+side Positive Zero = On
+side Negative Zero = On
+side Positive Positive = Inside
+side Negative Negative = Inside
+side Positive Negative = Outside
+side Negative Positive = Outside
