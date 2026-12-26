@@ -1,0 +1,9 @@
+--- a/src/map.rt
++++ b/src/map.rt
+@@ -10,5 +10,5 @@
+ {
+     let left = multiply(b.x - a.x, c.y - a.y);
+-    let right = multiply(b.y - a.y, c.x - a.x);
++    let right = multiply(b.y - a.y, c.y - a.y);
+     compare(left, right)
+ }

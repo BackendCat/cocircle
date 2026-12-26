@@ -1,0 +1,7 @@
+--- a/src/map.rt
++++ b/src/map.rt
+@@ -31,3 +31,3 @@
+ {
+-    biased(p.x) | biased(p.y)
++    biased(p.x) | biased(p.x)
+ }
