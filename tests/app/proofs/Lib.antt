@@ -1,11 +1,13 @@
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
 from Prim.Native.Nat use ◌-◌, ◌^◌
-from Rattle.app.crate.needs use middle_is_covered-returns-goal
+from Rattle.app.crate.needs use middle_is_covered-returns-goal, three_ways-returns-goal
+from Rattle.cocircle.specs.Lemmas.Boundary use point-meets, triangle-repeat
+from Rattle.cocircle.specs.Lemmas.Symmetry use same-answer
 from RattleIntegers.Integer use pos
 from RattleIntegers.Proofs.Integer use integers
 from std.Logic use inl, inr
-from std.Path use refl
+from std.Path use refl, sym
 pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
 
 -- The middle is not half-way from corner to corner, since the coordinates go one further down than up.
@@ -33,3 +35,12 @@ middle_is_covered-returns known =
                     omega integers, refl, refl)))
         ]
     ]
+
+pub three_ways-returns {𝓁} : three_ways-returns-goal {𝓁}
+three_ways-returns known =
+    let p = known.args.p in
+    let a = known.args.a in
+    let b = known.args.b in
+    let on = known.on_segment.ensures.value in
+    (sym (same-answer _ _ known.segments_meet.ensures.value on (point-meets p a b)),
+      sym (same-answer _ _ known.in_triangle.ensures.value on (triangle-repeat p a b)))
