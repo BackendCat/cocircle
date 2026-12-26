@@ -6,8 +6,8 @@ either end. It cannot tell whether the vehicle has stopped or how wide it is.
 
 With cocircle `v0.2.0`, `point-meets` relates a segment of zero length to
 a point. The proof uses `same-answer` to show that `segments_meet(p,p,a,b)`
-and `on_segment(p,a,b)` always agree. If you rename the binary target
-`check`, change `check` in `Rattle.check.crate.needs` to the new name too.
+and `on_segment(p,a,b)` agree. To rename `check` use a dot-free name
+in BUILD.bazel, commands, paths and `Rattle.check.crate.needs`.
 
 Use an empty folder on AVX-enabled x86-64-v3 Linux. Use Bash, Git, GCC, Python 3, curl,
 GNU tar, zstd, sha256sum and Bazelisk installed as `bazel`. The compiler
