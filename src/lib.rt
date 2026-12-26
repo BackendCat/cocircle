@@ -5,6 +5,7 @@
 #![total]
 
 mod digits;
+mod map;
 mod regions;
 
 #[cfg(test)]
@@ -31,9 +32,14 @@ pub enum Sign {
 
 /// `Positive` if `c` is to the left of the line from `a` to `b`, so that the three go around counterclockwise, `Negative` if
 /// it is to the right, and `Zero` if they are on one line. Here y grows upwards.
+#[inline(always)]
 pub fn orientation(a: Point, b: Point, c: Point) -> Sign
     ensures { result ≡ specs.sign (specs.cross a b c) }
 {
+    if (map::extent(a) | map::extent(b) | map::extent(c)) < 1 << 32 {
+        return map::turn(a, b, c);
+    }
+
     let area = cross(a, b, c);
     sign_of(Places {
         c4: 0,

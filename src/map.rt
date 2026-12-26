@@ -1,0 +1,45 @@
+//! On the signed 32-bit grid, differences fit in i64.
+
+use crate::{Point, Sign};
+
+ghost { from Rattle.cocircle.specs.Internal use MapCoordinate, MapPoint };
+
+pub fn turn(a: Point, b: Point, c: Point) -> Sign
+    requires { MapPoint a × MapPoint b × MapPoint c }
+    ensures { result ≡ specs.sign (specs.cross a b c) }
+{
+    let left = multiply(b.x - a.x, c.y - a.y);
+    let right = multiply(b.y - a.y, c.x - a.x);
+    compare(left, right)
+}
+
+fn compare(left: i128, right: i128) -> Sign
+    ensures { result ≡ specs.sign (left -ℤ right) }
+{
+    if left > right {
+        Sign::Positive
+    } else if left < right {
+        Sign::Negative
+    } else {
+        Sign::Zero
+    }
+}
+
+// Bias the signed range to [0, 2^32). OR combines the upper bits for a single test.
+pub fn extent(p: Point) -> u64
+    ensures { result < 2 ^ 32 → MapPoint p }
+{
+    biased(p.x) | biased(p.y)
+}
+
+fn biased(n: i64) -> u64
+    ensures { result < 2 ^ 32 → MapCoordinate n }
+{
+    n.cast_unsigned().wrapping_add(1 << 31)
+}
+
+fn multiply(x: i64, y: i64) -> i128
+    ensures { result ≡ x *ℤ y }
+{
+    x as i128 * y as i128
+}
