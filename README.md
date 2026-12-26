@@ -75,7 +75,7 @@ bazel run //examples/circle
 
 The first build also proves Rattle's standard library. On 8 cores that
 took 11 to 14 minutes, 9 GiB of memory and 10 GB of disk. `tools/check-all.sh`
-runs [all checks](docs/verification.md#checks), 30 planted bugs included.
+runs [all checks](docs/verification.md#checks), with a few dozen planted bugs.
 
 In your own project, `MODULE.bazel` names both dependencies:
 
