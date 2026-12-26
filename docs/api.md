@@ -56,11 +56,13 @@ against a checkout of cocircle, use `local_path_override` for it too.
 
 `use cocircle::{Point, Sign, CircleSide, circle_side, orientation, in_circle, on_segment, segments_meet, in_triangle};`
 
-All arguments are `Point { x: i64, y: i64 }`, passed by value. Both types
-implement `Copy` and equality, but not `Debug`, `Ord` or `Hash`. There are no preconditions or error values.
+All arguments are `Point { x: i64, y: i64 }`, passed by value. All three public types
+implement `Copy` and equality. `Point` and `Sign` also implement `Ord` and `Hash`.
+Points sort by x, then y. Signs sort from negative to positive.
+None implements `Debug`. There are no preconditions or error values.
 
 The query point comes first in `on_segment` and `in_triangle` and last in
-`in_circle`. All arguments have one type, so the compiler accepts a mix-up.
+`in_circle` and `circle_side`. All arguments have one type, so the compiler accepts a mix-up.
 
 | Call | Contract in [the specification](../specs/Lib.antt) |
 |---|---|

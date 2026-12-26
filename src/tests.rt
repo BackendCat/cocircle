@@ -41,3 +41,13 @@ fn circle_side_in_either_order() {
     assert!(circle_side(Point { x: lo, y: lo }, Point { x: lo, y: hi },
         Point { x: hi, y: hi }, Point { x: hi, y: lo }) == CircleSide::On);
 }
+
+#[test]
+fn keys_in_a_mesh() {
+    fn key<T: Copy + Ord + std::hash::Hash>(_value: T) {}
+    let a = Point { x: -3, y: 9 };
+    key(a);
+    key(Sign::Negative);
+    assert!(a < Point { x: -2, y: -9 });
+    assert!(Sign::Negative < Sign::Zero && Sign::Zero < Sign::Positive);
+}

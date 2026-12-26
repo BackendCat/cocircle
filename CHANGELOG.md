@@ -3,6 +3,7 @@
 ## 0.2.0 - 2026-12-26
 
 Use `circle_side` to test a point in either winding. It reports `NoCircle` when the first three points are collinear or repeated. The signed predicate stays available.
+Use `Point` and `Sign` as ordered or hashed keys.
 
 ## 0.1.0
 
