@@ -1,3 +1,7 @@
 pub mod Examples
 pub mod Plane
 pub mod Ring
+pub mod Order
+pub mod Segments
+pub mod Meeting
+pub mod Triangles

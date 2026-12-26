@@ -1,6 +1,6 @@
 -- When a point is on a segment: on its line, and between its ends in both coordinates.
 
-from Rattle.cocircle.crate.proofs.Order use cancel, cancel-≤, not-negative
+from Rattle.cocircle.specs.Lemmas.Order use cancel, cancel-≤, not-negative
 from Rattle.cocircle.specs use Between, OnSegment, cross
 from Rattle.cocircle.specs.Lemmas.Ring use casts, int-injective
 from Rattle.cocircle.types use Point

@@ -1,7 +1,7 @@
 -- When two segments have a common point.
 
-from Rattle.cocircle.crate.proofs.Order use cancel, not-negative, product-positive
-from Rattle.cocircle.crate.proofs.Segments use along-x, along-y, same_or_not
+from Rattle.cocircle.specs.Lemmas.Order use cancel, not-negative, product-positive
+from Rattle.cocircle.specs.Lemmas.Segments use along-x, along-y, same_or_not
 from Rattle.cocircle.specs use Between, OnSegment, Opposite, SegmentsMeet, cross
 from Rattle.cocircle.specs.Lemmas.Plane use crossing-same, crossing-x, crossing-y, meeting-balance
 from Rattle.cocircle.specs.Lemmas.Ring use casts, int-injective

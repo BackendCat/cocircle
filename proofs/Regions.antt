@@ -6,9 +6,9 @@ from Prim.Native.Nat use suc, zero
 from Rattle.cocircle.crate.needs use
     regions-in_triangle-returns-goal, regions-on_segment-returns-goal,
     regions-segments_meet-returns-goal
-from Rattle.cocircle.crate.proofs.Meeting use common, ends-meet, opposite-meet
-from Rattle.cocircle.crate.proofs.Segments use between-x, between-y, on-line, on-segment
-from Rattle.cocircle.crate.proofs.Triangles use flat, in-by-signs, not-opposite, on-side, turned
+from Rattle.cocircle.specs.Lemmas.Meeting use common, ends-meet, opposite-meet
+from Rattle.cocircle.specs.Lemmas.Segments use between-x, between-y, on-line, on-segment
+from Rattle.cocircle.specs.Lemmas.Triangles use flat, in-by-signs, not-opposite, on-side, turned
 from Rattle.cocircle.specs use sign
 from Rattle.cocircle.types use Sign, Zero
 from RattleGenerated.Prelude use Bool, false, true, ◌↔◌

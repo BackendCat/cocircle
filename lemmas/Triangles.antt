@@ -1,7 +1,7 @@
 -- When a point is in a triangle, by the signs of the three areas that it makes with the sides.
 
-from Rattle.cocircle.crate.proofs.Order use cancel-≤, not-negative
-from Rattle.cocircle.crate.proofs.Segments use along-x, along-y, at-start
+from Rattle.cocircle.specs.Lemmas.Order use cancel-≤, not-negative
+from Rattle.cocircle.specs.Lemmas.Segments use along-x, along-y, at-start
 from Rattle.cocircle.specs use Between, InTriangle, OnSegment, Opposite, cross
 from Rattle.cocircle.specs.Lemmas.Plane use cross-turn
 from Rattle.cocircle.specs.Lemmas.Ring use casts, int-injective
