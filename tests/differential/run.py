@@ -86,7 +86,8 @@ def any_point():
 def near_a_line():
     """Four points on or one step off a line through as much of the plane as fits."""
     step = (random.randint(-(2**40), 2**40), random.randint(-(2**40), 2**40))
-    return [nudged(tuple(n * random.randint(-(2**22), 2**22) for n in step)) for _ in range(4)]
+    offsets = [random.randint(-(2**22), 2**22) for _ in range(4)]
+    return [nudged(tuple(n * offset for n in step)) for offset in offsets]
 
 
 def near_a_circle():
