@@ -30,9 +30,15 @@ step_docs() {
 }
 
 step_rules() {
-  local status=0
-  git grep -nE 'unproved|axioms|proved *= *False' -- '*BUILD.bazel' || status=$?
-  [ "$status" -eq 1 ]
+  local file
+  git ls-files -z -- '*BUILD.bazel' >"$logs/build-files" || return 1
+  while IFS= read -r -d '' file; do
+    if grep -zlE 'unproved|axioms|proved[[:space:]]*=[[:space:]]*False' -- "$file"; then
+      return 1
+    elif [ "$?" -ne 1 ]; then
+      return 1
+    fi
+  done <"$logs/build-files"
 }
 
 step_proved() {

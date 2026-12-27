@@ -54,6 +54,15 @@ class Scripts(unittest.TestCase):
         self.assertNotEqual(run.returncode, 0)
         self.assertIn(b"failed to read points", run.stderr)
 
+    def test_proof_switch_on_two_lines(self):
+        rule = self.root / "BUILD.bazel"
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        rule.write_text("lib(proved =\n    True)\n")
+        subprocess.run(["git", "add", "BUILD.bazel"], cwd=self.root, check=True)
+        self.assertEqual(self.invoke("tools/check-all.sh", "rules").returncode, 0)
+        rule.write_text("lib(proved =\n    False)\n")
+        self.assertEqual(self.invoke("tools/check-all.sh", "rules").returncode, 1)
+
     def test_cdpath(self):
         shadow = self.root / "other"
         (shadow / "tools").mkdir(parents=True)
