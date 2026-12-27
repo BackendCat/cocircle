@@ -1,6 +1,7 @@
 #!/bin/bash
 # Unpack the same unofficial compiler as CI. Leave an existing checkout alone.
 set -euo pipefail
+unset CDPATH
 cd "$(dirname "$0")/.."
 
 release=rattle-3237c1496
