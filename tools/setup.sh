@@ -15,7 +15,16 @@ fi
 
 mkdir -p .cache
 cd .cache
-curl -fLsS --retry 2 "https://github.com/BackendCat/rattle-prebuilt/releases/download/$release/$archive" -o "$archive"
-echo "$sha256  $archive" | sha256sum -c
-mkdir upstream
-tar --zstd -xf "$archive" -C upstream
+work=$(mktemp -d .setup.XXXXXXXXXX)
+trap 'rm -rf -- "$work"' EXIT
+curl -fLsS --retry 2 "https://github.com/BackendCat/rattle-prebuilt/releases/download/$release/$archive" -o "$work/$archive"
+echo "$sha256  $work/$archive" | sha256sum -c
+mkdir "$work/upstream"
+tar --zstd -xf "$work/$archive" -C "$work/upstream"
+
+# Publish on the same filesystem. Another installer may have finished first.
+mv -nT "$work/upstream" upstream
+if [[ -d $work/upstream ]]; then
+  echo "Another setup created .cache/upstream during unpacking." >&2
+  exit 1
+fi
