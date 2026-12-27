@@ -54,10 +54,11 @@ exit 1
         self.assertEqual((self.root / "calls").read_text(), "baseline\npatched\n")
 
     def test_incomplete_row(self):
-        for row in ("side_flat", "side_flat | ", "side_flat |   "):
+        for row in ("side_flat", "side_flat | ", "side_flat |   ", "side_flat | .*", "side_flat | ^", "side_flat | ["):
             with self.subTest(row=row):
                 self.manifest.write_text(row + "\n")
                 self.assertNotEqual(self.invoke().returncode, 0)
+                self.assertFalse((self.root / "calls").exists())
         self.manifest.write_text("side_flat | expected diagnostic\n")
         self.assertNotEqual(self.invoke("side_flat\nunknown").returncode, 0)
 

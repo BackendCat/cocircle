@@ -20,6 +20,13 @@ patches=$(awk '!/^[a-z][a-z0-9_]* [|] [^[:space:]]/ {exit 1} {print $1}' <<<"$en
   echo "Invalid row in tests/refused/expected.txt" >&2
   exit 1
 }
+# Status 1 means a valid expression that does not accept an empty diagnostic.
+while IFS="|" read -r name place; do
+  if grep -qE -- "${place# }" <<< "" || [ "$?" -ne 1 ]; then
+    echo "Invalid or empty diagnostic for ${name% }" >&2
+    exit 1
+  fi
+done <<<"$entries"
 diff -u <(printf '%s\n' "$patches" | sort) <(printf '%s\n' tests/refused/*.patch | sed 's|.*/||;s/\.patch$//' | sort) || exit 1
 for name in "$@"; do
   if [[ ! $name =~ ^[a-z][a-z0-9_]*$ ]] || ! grep -Fxq -- "$name" <<<"$patches"; then
