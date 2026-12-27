@@ -48,7 +48,9 @@ step_proved() {
 step_differential() {
   cd "$home" || return 1
   "$BAZEL" build "$label"//tests/differential:answers || return 1
-  python3 "$repo/tests/differential/run.py" "$("$BAZEL" info bazel-bin)/$out/tests/differential/answers"
+  local bin
+  bin=$("$BAZEL" info bazel-bin)/$out || return 1
+  python3 "$repo/tests/differential/run.py" "$bin/tests/differential/answers"
 }
 
 step_refused() { tests/refused/run.sh; }

@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -21,6 +22,26 @@ class Scripts(unittest.TestCase):
 
     def invoke(self, *args):
         return subprocess.run(["bash", *args], cwd=self.root, env=self.env, capture_output=True, timeout=10)
+
+    def test_failed_output_lookup(self):
+        driver = self.root / "tests/differential/run.py"
+        driver.parent.mkdir()
+        driver.write_text('from pathlib import Path\nPath("ran").touch()\n')
+        bazel = self.root / "bazel"
+        bazel.write_text('#!/bin/sh\nif [ "$1" = info ]; then pwd; exit 2; fi\n')
+        bazel.chmod(0o755)
+        self.env.update(BAZEL=str(bazel))
+        self.assertEqual(self.invoke("tools/check-all.sh", "differential").returncode, 1)
+        self.assertFalse((self.root / "ran").exists())
+
+    def test_answer_failure_keeps_message(self):
+        driver = Path(__file__).resolve().parents[1] / "tests/differential/run.py"
+        answers = self.root / "answers"
+        answers.write_text('#!/bin/sh\necho "failed to read points" >&2\nexit 7\n')
+        answers.chmod(0o755)
+        run = subprocess.run([sys.executable, driver, answers, "0"], capture_output=True, timeout=15)
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn(b"failed to read points", run.stderr)
 
     def test_cdpath(self):
         shadow = self.root / "other"
