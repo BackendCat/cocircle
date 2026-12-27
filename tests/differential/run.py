@@ -64,7 +64,14 @@ def in_triangle(p, a, b, c):
 def expected(a, b, c, d):
     symbol = lambda n: "0" if n == 0 else "+" if n > 0 else "-"
     flags = (on_segment(c, a, b), segments_meet(a, b, c, d), in_triangle(d, a, b, c))
-    return symbol(cross(a, b, c)) + symbol(circle(a, b, c, d)) + "".join("1" if flag else "0" for flag in flags)
+    turn, det = cross(a, b, c), circle(a, b, c, d)
+    if turn == 0:
+        side = "N"
+    elif det == 0:
+        side = "O"
+    else:
+        side = "I" if turn * det > 0 else "X"
+    return symbol(turn) + symbol(det) + "".join("1" if flag else "0" for flag in flags) + side
 
 
 def clamp(n):
@@ -138,8 +145,8 @@ def main():
     if wrong:
         sys.exit(f"{len(wrong)} of {len(cases)} answers differ")
 
-    seen = [len({answer[place] for answer in answers}) for place in range(5)]
-    if seen != [3, 3, 2, 2, 2]:
+    seen = [len({answer[place] for answer in answers}) for place in range(6)]
+    if seen != [3, 3, 2, 2, 2, 4]:
         sys.exit(f"the points do not reach every answer: {seen}")
     print(f"{len(cases)} answers agree")
 

@@ -1,4 +1,4 @@
-//! A verified program that uses every function. A library's contracts count only through such a program's verdict.
+//! A verified program that uses all six geometric predicates. A library's contracts count only through such a program's verdict.
 
 #![targets("x86_64-linux")]
 #![total]
