@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1 - Unreleased
+## 0.2.1 - 2026-12-27
 
 The setup instructions stop when the caller directory already exists. The README check now compares the first program and its output in order.
 
