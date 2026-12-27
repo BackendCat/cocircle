@@ -1,0 +1,54 @@
+"""Exercise the local check entry points without a compiler or downloads."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+class Scripts(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        (self.root / "tools").mkdir()
+        (self.root / "tests").mkdir()
+        for name in ("compare.sh", "check-all.sh"):
+            shutil.copy(Path(__file__).resolve().parents[1] / "tools" / name, self.root / "tools")
+        self.env = dict(os.environ, PATH=f"{self.root}:/usr/bin:/bin", RATTLE_WORKSPACE="")
+
+    def invoke(self, *args):
+        return subprocess.run(["bash", *args], cwd=self.root, env=self.env, capture_output=True, timeout=10)
+
+    def test_cdpath(self):
+        shadow = self.root / "other"
+        (shadow / "tools").mkdir(parents=True)
+        (shadow / ".scratch/speed").mkdir(parents=True)
+        self.env.update(CDPATH=str(shadow))
+        for command, args, directory in [
+            ("git", ["tools/check-all.sh", "rules"], self.root),
+            ("curl", ["tools/compare.sh"], self.root / ".scratch/speed"),
+        ]:
+            with self.subTest(command=command):
+                log = self.root / f"{command}.log"
+                self.env.update(LOG=str(log))
+                stub = self.root / command
+                stub.write_text('#!/bin/sh\npwd > "$LOG"\nexit 9\n')
+                stub.chmod(0o755)
+                self.assertNotEqual(self.invoke(*args).returncode, 0)
+                self.assertEqual(Path(log.read_text().strip()), directory)
+
+    def test_docs_runs_python_tests(self):
+        (self.root / "tools/check-readme.py").touch()
+        (self.root / "tests/setup.py").write_text(
+            'import unittest\nclass Probe(unittest.TestCase):\n'
+            '    def test_probe(self):\n        self.fail("setup regression")\n')
+        run = self.invoke("tools/check-all.sh", "docs")
+        self.assertEqual(run.returncode, 1)
+        self.assertIn(b"setup regression", run.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

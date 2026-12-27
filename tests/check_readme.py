@@ -15,12 +15,15 @@ class Readme(unittest.TestCase):
             folder = Path(directory)
             shutil.copytree(root / "examples/circle", folder / "examples/circle")
             readme = (root / "README.md").read_text()
-            for language in ("rust", "text"):
+            for language, path in (("rust", "src/main.rt"), ("text", "expected.txt")):
                 with self.subTest(language=language):
-                    (folder / "README.md").write_text(f"```{language}\nwrong\n```\n" + readme)
+                    block = f"```{language}\n"
+                    wrong = block + "wrong\n```\n"
+                    (folder / "README.md").write_text(readme.replace(block, wrong + block, 1))
                     result = subprocess.run([sys.executable, root / "tools/check-readme.py"],
                                             cwd=folder, capture_output=True, timeout=10)
                     self.assertEqual(result.returncode, 1)
+                    self.assertEqual(result.stderr.decode().strip(), f"README.md differs from examples/circle/{path}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 #!/bin/bash
 # Keep the optional dependencies out of the library's Bazel module.
 set -euo pipefail
+unset CDPATH
 cd "$(dirname "$0")/.."
 repo=$PWD
 mkdir -p .scratch/speed/{ds,src}

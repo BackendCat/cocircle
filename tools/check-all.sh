@@ -8,6 +8,7 @@
 #                     share its proofs of the library. Without it they run here.
 # Each step's output is kept in .scratch/check-all/STEP.log.
 set -uo pipefail
+unset CDPATH
 
 cd "$(dirname "$0")/.." || exit 1
 repo=$PWD
@@ -22,7 +23,9 @@ else
 fi
 
 # The loop below calls step_NAME for each requested step.
-step_docs() { python3 tools/check-readme.py; }
+step_docs() {
+  python3 tools/check-readme.py && python3 -B -m unittest discover -s tests -p "*.py"
+}
 
 step_rules() {
   local status=0
