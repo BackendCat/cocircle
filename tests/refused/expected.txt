@@ -47,7 +47,7 @@ in_triangle_walks_a_side_backwards | expected type `cross known.args.b known.arg
 in_triangle_accepts_the_outside | expected type `way.after-if-opposite-else.value
 
 # the whole crate
-a_new_function_allocates | goal .*effects
+a_new_function_allocates | goal push-effects, .*digits-collected-allows
 side_clockwise | `circle_side` has goals
 side_tie | `circle_side` has goals
 side_flat | `circle_side` has goals

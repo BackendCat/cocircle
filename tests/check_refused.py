@@ -62,6 +62,17 @@ exit 1
         self.manifest.write_text("side_flat | expected diagnostic\n")
         self.assertNotEqual(self.invoke("side_flat\nunknown").returncode, 0)
 
+    def test_allocation_diagnostic(self):
+        source = Path(__file__).parent / "refused/expected.txt"
+        place, = [row.split(" | ", 1)[1] for row in source.read_text().splitlines()
+                  if row.startswith("a_new_function_allocates | ")]
+        for status, line in [(1, "error: wrong goal in unrelated effects check"),
+                             (1, "    goal push-effects, line 12 : DoesNoOther (other-allows this-call)"),
+                             (0, "    goal push-effects, line 166 : DoesNoOther (...) (digits-collected-allows this-call args.n)")]:
+            with self.subTest(line=line):
+                result = subprocess.run(["grep", "-qE", "--", place], text=True, input=line, timeout=5)
+                self.assertEqual(result.returncode, status)
+
     def test_old_log(self):
         log = self.root / ".scratch/refused-side_flat.log"
         log.parent.mkdir()
