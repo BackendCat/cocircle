@@ -94,7 +94,7 @@ In addition to the geometric predicates above, the library offers
 
 ## Using another release
 
-The [caller](first-use.md) pins v0.2.0. Within 0.x, public types, error cases
+The [caller](first-use.md) pins v0.2.1. Within 0.x, public types, error cases
 and proof imports may change between minor releases. Rebuild the caller
 and its proofs before upgrading. Check any file compatibility promises
 separately.

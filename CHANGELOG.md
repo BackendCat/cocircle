@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 - Unreleased
+
+The setup instructions stop when the caller directory already exists. The README check now compares the first program and its output in order.
+
 ## 0.2.0 - 2026-12-26
 
 Use `circle_side` to test a point in either winding. It reports `NoCircle` when the first three points are collinear or repeated. The signed predicate stays available.

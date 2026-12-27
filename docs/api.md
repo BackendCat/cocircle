@@ -16,7 +16,7 @@ bazel_dep(name = "cocircle")
 git_override(
     module_name = "cocircle",
     remote = "https://github.com/BackendCat/cocircle.git",
-    tag = "v0.2.0",
+    tag = "v0.2.1",
 )
 
 bazel_dep(name = "rattle")

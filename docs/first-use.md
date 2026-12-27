@@ -4,7 +4,7 @@ The example treats a stationary vehicle as a point and the crossing as a
 line segment. It checks whether the point lies on the segment, including
 either end. It cannot tell whether the vehicle has stopped or how wide it is.
 
-With cocircle `v0.2.0`, `point-meets` relates a segment of zero length to
+With cocircle `v0.2.1`, `point-meets` relates a segment of zero length to
 a point. The proof uses `same-answer` to show that `segments_meet(p,p,a,b)`
 and `on_segment(p,a,b)` agree. To rename `check` use a dot-free name
 in BUILD.bazel, commands, paths and `Rattle.check.crate.needs`.
@@ -37,7 +37,7 @@ bazel_dep(name = "cocircle")
 git_override(
     module_name = "cocircle",
     remote = "https://github.com/BackendCat/cocircle.git",
-    tag = "v0.2.0",
+    tag = "v0.2.1",
 )
 
 bazel_dep(name = "rattle")
