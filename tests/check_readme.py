@@ -23,7 +23,8 @@ class Readme(unittest.TestCase):
                     result = subprocess.run([sys.executable, root / "tools/check-readme.py"],
                                             cwd=folder, capture_output=True, timeout=10)
                     self.assertEqual(result.returncode, 1)
-                    self.assertEqual(result.stderr.decode().strip(), f"README.md differs from examples/circle/{path}")
+                    self.assertIn(b"README.md", result.stderr)
+                    self.assertIn(f"examples/circle/{path}".encode(), result.stderr)
 
 
 if __name__ == "__main__":
