@@ -1,5 +1,6 @@
 """Exercise the local check entry points without a compiler or downloads."""
 
+import json
 import os
 from pathlib import Path
 import shutil
@@ -27,12 +28,23 @@ class Scripts(unittest.TestCase):
         shared = self.root / "other checkout"
         shared.mkdir()
         bazel = self.root / "bazel"
-        bazel.write_text('#!/bin/sh\nprintf "%s\\n" "$@" >> calls\ntest "$1" != info\n')
+        bazel.write_text(
+            '#!/usr/bin/env python3\n'
+            'import json, sys\n'
+            'if sys.argv[1] == "info": sys.exit(1)\n'
+            'with open("calls", "a") as out: print(json.dumps(sys.argv[1:]), file=out)\n'
+        )
         bazel.chmod(0o755)
         self.env.update(BAZEL=str(bazel), RATTLE_WORKSPACE=str(shared))
         self.invoke("tools/check-all.sh", "proved", "differential")
-        calls = (shared / "calls").read_text().splitlines()
-        self.assertEqual(calls.count(f"--override_module=cocircle={self.root}"), 3)
+        calls = [json.loads(line) for line in (shared / "calls").read_text().splitlines()]
+        for args in calls:
+            if args[0] in ("build", "test"):
+                self.assertIn(f"--override_module=cocircle={self.root}", args)
+        for action, target in (("build", ":cocircle"), ("test", ":cocircle_test"),
+                               ("build", "tests/differential:answers")):
+            self.assertTrue(any(args[0] == action and f"@cocircle//{target}" in args
+                                for args in calls), (action, target))
 
     def test_failed_output_lookup(self):
         driver = self.root / "tests/differential/run.py"
