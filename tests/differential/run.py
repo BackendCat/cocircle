@@ -131,10 +131,15 @@ def quadruples(count):
 
 
 def main():
+    sample = "0 0 2 0 0 2 1 1\n"
+    plain = subprocess.run([sys.argv[1]], input=sample + "+" + sample, stdout=subprocess.PIPE, text=True, check=True)
+    if plain.stdout != "++001\n++001\n":
+        sys.exit(f"expected five answers per line, got {plain.stdout!r}")
+
     random.seed(1)
     cases = list(quadruples(int(sys.argv[2]) if len(sys.argv) > 2 else 100_000))
     text = "".join(" ".join(str(n) for point in case for n in point) + "\n" for case in cases)
-    run = subprocess.run([sys.argv[1]], input=text, stdout=subprocess.PIPE, text=True, check=True)
+    run = subprocess.run([sys.argv[1], "--circle-side"], input=text, stdout=subprocess.PIPE, text=True, check=True)
     answers = run.stdout.split()
     if len(answers) != len(cases):
         sys.exit(f"{len(cases)} questions, but {len(answers)} answers")
