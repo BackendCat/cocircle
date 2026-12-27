@@ -16,7 +16,9 @@ logs=$repo/.scratch/check-all
 mkdir -p "$logs" || exit 1
 export BAZEL=${BAZEL:-bazel}
 
+override=()
 if [ "${RATTLE_WORKSPACE:-}" ]; then
+  override=("--override_module=cocircle=$repo")
   home=$RATTLE_WORKSPACE; label=@cocircle; out=external/cocircle+
 else
   home=$repo; label=; out=.
@@ -35,8 +37,8 @@ step_rules() {
 
 step_proved() {
   cd "$home" || return 1
-  "$BAZEL" build "$label"//:cocircle "$label"//tests/app "$label"//examples/... || return 1
-  "$BAZEL" test "$label"//:cocircle_test --test_output=all || return 1
+  "$BAZEL" build "${override[@]}" "$label"//:cocircle "$label"//tests/app "$label"//examples/... || return 1
+  "$BAZEL" test "${override[@]}" "$label"//:cocircle_test --test_output=all || return 1
   local bin name
   bin=$("$BAZEL" info bazel-bin)/$out || return 1
   "$bin/tests/app/app" || { echo "the test program exited with $?"; return 1; }
@@ -47,7 +49,7 @@ step_proved() {
 
 step_differential() {
   cd "$home" || return 1
-  "$BAZEL" build "$label"//tests/differential:answers || return 1
+  "$BAZEL" build "${override[@]}" "$label"//tests/differential:answers || return 1
   local bin
   bin=$("$BAZEL" info bazel-bin)/$out || return 1
   python3 "$repo/tests/differential/run.py" "$bin/tests/differential/answers"

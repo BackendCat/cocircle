@@ -23,6 +23,17 @@ class Scripts(unittest.TestCase):
     def invoke(self, *args):
         return subprocess.run(["bash", *args], cwd=self.root, env=self.env, capture_output=True, timeout=10)
 
+    def test_shared_builds_use_this_checkout(self):
+        shared = self.root / "other checkout"
+        shared.mkdir()
+        bazel = self.root / "bazel"
+        bazel.write_text('#!/bin/sh\nprintf "%s\\n" "$@" >> calls\ntest "$1" != info\n')
+        bazel.chmod(0o755)
+        self.env.update(BAZEL=str(bazel), RATTLE_WORKSPACE=str(shared))
+        self.invoke("tools/check-all.sh", "proved", "differential")
+        calls = (shared / "calls").read_text().splitlines()
+        self.assertEqual(calls.count(f"--override_module=cocircle={self.root}"), 3)
+
     def test_failed_output_lookup(self):
         driver = self.root / "tests/differential/run.py"
         driver.parent.mkdir()
