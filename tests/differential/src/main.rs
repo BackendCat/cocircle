@@ -6,6 +6,7 @@ use cocircle::{
     circle_side, in_circle, in_triangle, on_segment, orientation, parse_fixed, segments_meet, CircleSide, Point, Sign,
 };
 use std::io::{self, Read, Write};
+use std::os::unix::ffi::OsStrExt;
 
 fn main() {
     // Exercise the public decimal reader from outside the library.
@@ -14,7 +15,7 @@ fn main() {
     assert_eq!(parse_fixed(b"+1", 0), None);
     assert_eq!(parse_fixed(b"1.2", 2), None);
 
-    let with_side = std::env::args().nth(1).as_deref() == Some("--circle-side");
+    let with_side = std::env::args_os().nth(1).is_some_and(|word| word.as_bytes() == b"--circle-side");
     let mut text = String::new();
     io::stdin().read_to_string(&mut text).unwrap();
 
